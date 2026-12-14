@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#EAF5FA">
+    <title>Daftar — Javanese Bites</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/auth.css">
+</head>
+<body class="user-login-page">
+    <main class="auth-container">
+        <a class="auth-brand" href="beranda.html">
+            <span class="brand-mark">JB</span>
+            <span>Javanese Bites<small>Rasa dan cerita tanah Jawa</small></span>
+        </a>
+        <section class="auth-panel">
+            <span class="auth-eyebrow">Gabung bersama kami</span>
+            <h2>Buat akun</h2>
+            <p class="auth-description">Daftar untuk menjelajahi cerita dan resep kuliner Jawa.</p>
+            <p class="auth-error" id="auth-message" role="alert" hidden></p>
+            <form class="auth-form" data-auth-form="register">
+                <div class="auth-field">
+                    <label for="name">Nama lengkap</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="auth-field">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" type="text" autocomplete="username" required>
+                </div>
+                <div class="auth-field">
+                    <label for="password">Kata sandi</label>
+                    <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+                </div>
+                <div class="auth-field">
+                    <label for="password_confirmation">Ulangi kata sandi</label>
+                    <input id="password_confirmation" name="password_confirmation" type="password" minlength="8" autocomplete="new-password" required>
+                </div>
+                <button class="auth-submit" type="submit">Buat akun <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="auth-foot">Sudah punya akun? <a href="login.html">Masuk di sini</a></p>
+            <a class="home-link" href="beranda.html">← Kembali ke beranda</a>
+        </section>
+    </main>
+    <script src="Java-Script/api.js"></script>
+    <script src="Java-Script/auth-pages.js"></script>
+</body>
+</html>

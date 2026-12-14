@@ -1,0 +1,465 @@
+:root {
+    --primary: #287D70;
+    --primary-dark: #205F56;
+    --secondary: #79C69A;
+    --accent: #F5D982;
+
+    --background: #EAF5FA;
+    --white: #FFFFFF;
+    --mint: #CDEDE5;
+
+    --text: #244B55;
+    --muted: #66828A;
+    --line: #D7E9EA;
+
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Poppins", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 25px;
+    background:
+        radial-gradient(circle at 10% 10%, #D3F0E8, transparent 35%),
+        radial-gradient(circle at 90% 90%, #D7EAF8, transparent 35%),
+        var(--background);
+    color: var(--text);
+    font-family: var(--sans);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* =====================================
+   DEKORASI MAKANAN
+===================================== */
+
+.snack-rain {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.snack-rain span {
+    position: absolute;
+    top: -50px;
+    font-size: 25px;
+    opacity: .35;
+    animation: snack-fall 14s linear infinite;
+}
+
+.snack-rain span:nth-child(1) { left: 5%; animation-delay: 0s; }
+.snack-rain span:nth-child(2) { left: 15%; animation-delay: 3s; }
+.snack-rain span:nth-child(3) { left: 25%; animation-delay: 6s; }
+.snack-rain span:nth-child(4) { left: 35%; animation-delay: 1s; }
+.snack-rain span:nth-child(5) { left: 45%; animation-delay: 5s; }
+.snack-rain span:nth-child(6) { left: 55%; animation-delay: 2s; }
+.snack-rain span:nth-child(7) { left: 65%; animation-delay: 7s; }
+.snack-rain span:nth-child(8) { left: 75%; animation-delay: 4s; }
+.snack-rain span:nth-child(9) { left: 85%; animation-delay: 8s; }
+.snack-rain span:nth-child(10) { left: 95%; animation-delay: 2s; }
+.snack-rain span:nth-child(11) { left: 40%; animation-delay: 9s; }
+.snack-rain span:nth-child(12) { left: 70%; animation-delay: 11s; }
+
+@keyframes snack-fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .35;
+    }
+
+    85% {
+        opacity: .35;
+    }
+
+    100% {
+        transform: translateY(115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* =====================================
+   KOTAK LOGIN TENGAH
+===================================== */
+
+.auth-container {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 490px);
+    padding: 38px 43px;
+    background: rgba(255, 255, 255, .96);
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 24px;
+    box-shadow:
+        0 25px 70px rgba(36, 75, 85, .12),
+        0 5px 18px rgba(40, 125, 112, .05);
+    animation: card-appear .65s ease both;
+}
+
+@keyframes card-appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   LOGO (TANPA KOTAK BELAKANG & DIPERBESAR)
+===================================== */
+
+.auth-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 32px;
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.brand-mark {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+}
+
+.brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.auth-brand small {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* =====================================
+   FORM LOGIN
+===================================== */
+
+.auth-panel {
+    width: 100%;
+}
+
+.auth-eyebrow {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.auth-panel h2 {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 34px;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.auth-description {
+    margin: 12px 0 27px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* =====================================
+   INPUT EMAIL DAN PASSWORD + IKON MATA
+===================================== */
+
+.auth-form {
+    display: grid;
+    gap: 19px;
+}
+
+.auth-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.auth-field input {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 15px;
+    color: var(--text);
+    background: #FAFDFE;
+    border: 1.5px solid var(--line);
+    border-radius: 11px;
+    outline: none;
+    font-size: 12px;
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background .25s ease,
+        transform .25s ease;
+}
+
+.auth-field input::placeholder {
+    color: #A2B6BB;
+}
+
+.auth-field input:hover {
+    border-color: var(--secondary);
+}
+
+.auth-field input:focus {
+    background: #FFFFFF;
+    border-color: var(--primary);
+    box-shadow:
+        0 0 0 4px rgba(121, 198, 154, .22),
+        0 5px 18px rgba(40, 125, 112, .12);
+    transform: translateY(-1px);
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-right: 44px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color .2s ease, background .2s ease;
+}
+
+.toggle-password:hover {
+    color: var(--primary);
+    background: rgba(40, 125, 112, .08);
+}
+
+.toggle-password svg[hidden] {
+    display: none;
+}
+
+.auth-error {
+    margin: 6px 0 0;
+    color: #C14F4F;
+    font-size: 10px;
+}
+
+/* =====================================
+   TOMBOL LOGIN & GOOGLE
+===================================== */
+
+.auth-submit,
+.google-link {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border-radius: 11px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-submit {
+    margin-top: 5px;
+    color: white;
+    background: linear-gradient(135deg, var(--primary), #399782);
+    border: none;
+    box-shadow: 0 7px 17px rgba(40, 125, 112, .17);
+    transition: .25s ease;
+}
+
+.auth-submit:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(40, 125, 112, .24);
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 21px 0;
+    color: #9BAEB3;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    content: "";
+}
+
+.google-link {
+    color: var(--text);
+    background: white;
+    border: 1px solid var(--line);
+    transition: .25s ease;
+}
+
+.google-link:hover {
+    background: #F1F9F8;
+    border-color: var(--secondary);
+    transform: translateY(-1px);
+}
+
+.google-icon {
+    width: 17px;
+    height: 17px;
+}
+
+/* =====================================
+   LINK BAWAH (POLA SERAGAM)
+===================================== */
+
+.auth-foot {
+    margin: 22px 0 0;
+    color: var(--muted);
+    font-size: 10px;
+    text-align: center;
+}
+
+.auth-foot a,
+.admin-link,
+.home-link {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.auth-foot a:hover,
+.admin-link:hover,
+.home-link:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+.admin-link {
+    display: block;
+    margin-top: 12px;
+    font-size: 10px;
+    text-align: center;
+}
+
+.home-link {
+    display: block;
+    margin-top: 12px;
+    font-size: 10px;
+    text-align: center;
+}
+
+.auth-success {
+    margin-bottom: 15px;
+    padding: 11px;
+    color: #287D55;
+    background: #EAF7EE;
+    border: 1px solid #CDE8D4;
+    border-radius: 9px;
+    font-size: 11px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 520px) {
+    body {
+        padding: 16px;
+    }
+
+    .auth-container {
+        padding: 30px 23px;
+        border-radius: 19px;
+    }
+
+    .auth-brand {
+        margin-bottom: 27px;
+        font-size: 21px;
+    }
+
+    .brand-mark {
+        width: 56px;
+        height: 56px;
+    }
+
+    .auth-panel h2 {
+        font-size: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

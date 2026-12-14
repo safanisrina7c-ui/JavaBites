@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#104E5A">
+    <meta name="description" content="Kenali para chef Javanese Bites dan pelajari pengalaman serta keahlian mereka dalam memasak kuliner khas Jawa.">
+
+    <title>Chef - Javanese Bites</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS UTAMA -->
+    <link rel="stylesheet" href="CSS/index.css">
+    <link rel="stylesheet" href="CSS/pages.css">
+    <link rel="stylesheet" href="CSS/chef.css">
+    <link rel="stylesheet" href="CSS/motion.css">
+</head>
+
+<body>
+
+    <!-- ==================================
+         HEADER / NAVBAR
+    ================================== -->
+
+    <header class="topbar">
+
+        <nav class="container nav" aria-label="Navigasi utama">
+
+            <a class="brand"
+               href="beranda.html"
+               aria-label="Javanese Bites, beranda">
+
+                <img
+                    class="brand-mark"
+                    src="http://localhost:8000/Logo/logo%20javanese%20bites.jpg"
+                    alt="Logo Javanese Bites"
+                >
+
+                <span class="brand-name">
+                    Javanese <span>Bites</span>
+                </span>
+
+            </a>
+
+            <div class="nav-links" id="nav-links">
+
+                <a href="beranda.html">Beranda</a>
+                <a href="jelajahi.html">Jelajahi Daerah</a>
+                <a href="kuliner.html">Kuliner Populer</a>
+                <a href="restoran.html">Restoran &amp; UMKM</a>
+                <a href="chef.html" aria-current="page">Chef</a>
+                <a href="tentang.html">Tentang Kami</a>
+
+            </div>
+
+            <div class="nav-tools">
+
+                <a
+                    class="nav-action"
+                    id="profile-trigger"
+                    href="login.html"
+                    aria-label="Masuk sebagai pengguna"
+                >
+
+                    <span id="profile-label">Masuk</span>
+
+                </a>
+
+                <button
+                    class="menu-toggle"
+                    type="button"
+                    aria-label="Buka menu lainnya"
+                    aria-controls="utility-menu"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+                <div class="utility-menu" id="utility-menu" hidden>
+                    <a href="favorit.html">Favorit Saya</a>
+                    <a href="bantuan.html">Kontak Bantuan</a>
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ==================================
+         KONTEN CHEF
+    ================================== -->
+
+    <main class="chef-page">
+
+        <div class="chef-container">
+
+            <!-- BAGIAN 1: HERO KENALI CHEF -->
+
+            <section class="chef-heading">
+
+                <span
+                    class="heading-ornament ornament-left"
+                    aria-hidden="true"
+                >🍃</span>
+
+                <span
+                    class="heading-ornament ornament-right"
+                    aria-hidden="true"
+                >🍚</span>
+
+                <span
+                    class="heading-chef-icon"
+                    aria-hidden="true"
+                >👨‍🍳</span>
+
+                <h1>
+                    <span class="heading-kicker">
+                        Kenali Chef
+                    </span>
+
+                    <span class="heading-brand">
+                        Javanese Bites
+                    </span>
+                </h1>
+
+                <div
+                    class="heading-divider"
+                    aria-hidden="true"
+                >❧ ⚒ ❧</div>
+
+                <p>
+                    Temukan chef yang berbagi pengetahuan dan pengalaman
+                    dalam memasak berbagai kuliner khas Jawa. Pelajari
+                    cerita, keahlian, dan inspirasi memasak dari para
+                    chef kami.
+                </p>
+
+            </section>
+
+
+            <!-- BAGIAN 2: DAFTAR CHEF -->
+
+            <section class="chef-section">
+
+                <div class="chef-section-header">
+
+                    <div class="chef-section-title">
+
+                        <span class="chef-tag">
+                            PARA AHLI KULINER
+                        </span>
+
+                        <h2>Para Chef Javanese Bites</h2>
+
+                        <p>
+                            Kenali lebih dekat profil dan keahlian
+                            chef kami.
+                        </p>
+
+                    </div>
+
+                    <div class="chef-controls">
+
+                        <button
+                            type="button"
+                            id="chef-prev"
+                            aria-label="Geser ke chef sebelumnya"
+                            disabled
+                        >
+                            &#10094;
+                        </button>
+
+                        <button
+                            type="button"
+                            id="chef-next"
+                            aria-label="Geser ke chef berikutnya"
+                            disabled
+                        >
+                            &#10095;
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DATA CHEF DARI DATABASE -->
+
+                <div
+                    class="chef-list"
+                    id="chef-list"
+                    aria-label="Daftar tujuh chef"
+                >
+
+                    <div class="chef-empty">
+
+                        <h2>Memuat Data Chef...</h2>
+
+                        <p>
+                            Mohon tunggu sebentar.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="chef-slider-footer">
+
+                    <span id="chef-counter">
+                        Memuat data chef...
+                    </span>
+
+                    <span>
+                        Geser untuk melihat chef lainnya →
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- BAGIAN 3: INFORMASI CHEF -->
+
+            <section class="chef-information">
+
+                <div class="information-content">
+
+                    <span class="information-label">
+                        TENTANG CHEF KAMI
+                    </span>
+
+                    <h2>
+                        Mengenal Lebih Dekat Chef Javanese Bites
+                    </h2>
+
+                    <p>
+                        Javanese Bites menghadirkan para chef yang
+                        memiliki pengalaman dan keahlian dalam mengolah
+                        berbagai hidangan khas Nusantara, khususnya
+                        kuliner tradisional Jawa.
+
+                        <br><br>
+
+                        Melalui pengetahuan, keterampilan, dan kecintaan
+                        terhadap dunia kuliner, para chef kami berbagi
+                        inspirasi serta memperkenalkan kekayaan cita rasa
+                        masakan Jawa kepada masyarakat.
+                    </p>
+
+
+                    <div class="chef-benefits">
+
+                        <div class="benefit-item">
+
+                            <span class="benefit-icon">
+                                👨‍🍳
+                            </span>
+
+                            <h3>Chef Berpengalaman</h3>
+
+                            <p>
+                                Mengenal chef dengan pengalaman
+                                dan keahlian di bidang kuliner.
+                            </p>
+
+                        </div>
+
+
+                        <div class="benefit-item">
+
+                            <span class="benefit-icon">
+                                🍲
+                            </span>
+
+                            <h3>Resep Autentik</h3>
+
+                            <p>
+                                Mempelajari teknik memasak dan
+                                resep khas Jawa yang kaya rasa.
+                            </p>
+
+                        </div>
+
+
+                        <div class="benefit-item">
+
+                            <span class="benefit-icon">
+                                📚
+                            </span>
+
+                            <h3>Berbagi Pengetahuan</h3>
+
+                            <p>
+                                Mendapatkan wawasan dan inspirasi
+                                baru seputar dunia memasak.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+    <footer><div class="container footer-inner"><a class="footer-brand" href="beranda.html">Javanese Bites</a><a href="admin-login.html">Masuk admin</a><span>© 2026 Javanese Bites</span></div></footer>
+   
+   <!-- ==================================
+         JAVASCRIPT API CHEF
+    ================================== -->
+
+    <script src="Java-Script/api.js"></script>
+
+    <script src="Java-Script/chef.js"></script>
+
+    <script src="Java-Script/site-nav.js"></script>
+
+    <script src="Java-Script/title-reveal.js"></script>
+</body>
+</html>

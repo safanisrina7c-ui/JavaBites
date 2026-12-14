@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#EAF5FA">
+    <title>Masuk Pengguna — Javanese Bites</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/auth.css">
+    <style>
+        .field-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .field-top label {
+            margin-bottom: 0;
+        }
+        .forgot-link {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        .forgot-link:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+        .forgot-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 48, 56, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 50;
+        }
+        .forgot-modal[hidden] {
+            display: none;
+        }
+        .forgot-modal-card {
+            width: min(100%, 400px);
+            background: #FFFFFF;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(24, 58, 68, 0.22);
+        }
+        .forgot-modal-card h3 {
+            margin: 0 0 6px;
+            font-family: var(--serif);
+            font-size: 26px;
+            color: var(--text);
+        }
+        .forgot-modal-card p {
+            margin: 0 0 16px;
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        .forgot-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .btn-cancel-forgot {
+            padding: 9px 14px;
+            border-radius: 9px;
+            border: 1px solid var(--line);
+            background: #FFFFFF;
+            color: var(--text);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-submit-forgot {
+            padding: 9px 16px;
+            border-radius: 9px;
+            border: none;
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-submit-forgot:hover {
+            background: var(--primary-dark);
+        }
+        .forgot-feedback {
+            margin-top: 10px;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body class="user-login-page">
+    <main class="auth-container">
+        <a class="auth-brand" href="beranda.html">
+            <span class="brand-mark">
+                <img src="http://localhost:8000/Logo/logo%20javanese%20bites.jpg" alt="Logo Javanese Bites">
+            </span>
+            <span>Javanese Bites<small>Rasa dan cerita tanah Jawa</small></span>
+        </a>
+        <section class="auth-panel">
+            <span class="auth-eyebrow">Akun pengguna</span>
+            <h2>Masuk ke Javanese Bites</h2>
+            <p class="auth-description">Masuk untuk melanjutkan menjelajahi cerita dan resep kuliner Jawa.</p>
+            <p class="auth-error" id="auth-message" role="alert" hidden></p>
+            <form class="auth-form" data-auth-form="user">
+                <div class="auth-field">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" type="text" autocomplete="username" required>
+                </div>
+                <div class="auth-field">
+                    <div class="field-top">
+                        <label for="password">Kata sandi</label>
+                        <button type="button" class="forgot-link" id="open-forgot-modal">Lupa kata sandi?</button>
+                    </div>
+                    <div class="password-wrapper">
+                        <input id="password" name="password" type="password" autocomplete="current-password" required>
+                        <button class="toggle-password" type="button" aria-label="Tampilkan kata sandi" aria-pressed="false" data-target="password">
+                            <svg class="icon-eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="icon-eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"></path>
+                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 5c7 0 11 7 11 7a21.8 21.8 0 0 1-3.17 4.42"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <button class="auth-submit" type="submit">Masuk sebagai pengguna <span aria-hidden="true">→</span></button>
+            </form>
+            <div class="auth-divider"><span>ATAU</span></div>
+            <a class="google-link" data-google-login="user" href="http://127.0.0.1:8000/auth/google/user">Masuk dengan Google</a>
+            <p class="auth-foot">Belum punya akun? <a href="register.html">Daftar di sini</a></p>
+            <a class="admin-link" href="admin-login.html">Masuk sebagai admin <span aria-hidden="true">→</span></a>
+            <a class="home-link" href="beranda.html">← Kembali ke beranda</a>
+        </section>
+    </main>
+
+    <!-- Modal Lupa Kata Sandi -->
+    <div class="forgot-modal" id="forgot-modal" role="dialog" aria-modal="true" aria-labelledby="forgot-title" hidden>
+        <div class="forgot-modal-card">
+            <h3 id="forgot-title">Lupa Kata Sandi</h3>
+            <p>Masukkan alamat email atau username akunmu untuk menerima instruksi reset kata sandi.</p>
+            <form id="forgot-password-form">
+                <div class="auth-field">
+                    <label for="forgot-identifier">Email atau Username</label>
+                    <input id="forgot-identifier" name="identifier" type="text" required placeholder="contoh@email.com">
+                </div>
+                <div class="forgot-feedback" id="forgot-feedback" aria-live="polite"></div>
+                <div class="forgot-actions">
+                    <button type="button" class="btn-cancel-forgot" id="close-forgot-modal">Batal</button>
+                    <button type="submit" class="btn-submit-forgot">Kirim Permintaan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="Java-Script/api.js"></script>
+    <script src="Java-Script/auth-pages.js"></script>
+    <script>
+        document.querySelectorAll(".toggle-password").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const inputId = btn.getAttribute("data-target");
+                const input = document.getElementById(inputId);
+                if (!input) return;
+
+                const isPassword = input.type === "password";
+                input.type = isPassword ? "text" : "password";
+                btn.setAttribute("aria-pressed", String(isPassword));
+                btn.setAttribute("aria-label", isPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi");
+
+                const eyeOpen = btn.querySelector(".icon-eye");
+                const eyeOff = btn.querySelector(".icon-eye-off");
+                if (eyeOpen && eyeOff) {
+                    eyeOpen.toggleAttribute("hidden", isPassword);
+                    eyeOff.toggleAttribute("hidden", !isPassword);
+                }
+            });
+        });
+
+        const forgotModal = document.getElementById("forgot-modal");
+        const openForgotBtn = document.getElementById("open-forgot-modal");
+        const closeForgotBtn = document.getElementById("close-forgot-modal");
+        const forgotForm = document.getElementById("forgot-password-form");
+        const forgotInput = document.getElementById("forgot-identifier");
+        const forgotFeedback = document.getElementById("forgot-feedback");
+
+        if (openForgotBtn && forgotModal) {
+            openForgotBtn.addEventListener("click", () => {
+                forgotFeedback.textContent = "";
+                forgotModal.removeAttribute("hidden");
+                forgotInput?.focus();
+            });
+        }
+
+        if (closeForgotBtn && forgotModal) {
+            closeForgotBtn.addEventListener("click", () => {
+                forgotModal.setAttribute("hidden", "");
+            });
+        }
+
+        if (forgotModal) {
+            forgotModal.addEventListener("click", (e) => {
+                if (e.target === forgotModal) {
+                    forgotModal.setAttribute("hidden", "");
+                }
+            });
+        }
+
+        if (forgotForm && forgotInput && forgotFeedback) {
+            forgotForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const identifier = forgotInput.value.trim();
+                if (!identifier) return;
+
+                forgotFeedback.style.color = "var(--primary)";
+                forgotFeedback.textContent = "Memproses permintaan...";
+
+                try {
+                    // Sesuaikan URL endpoint ini dengan backend kamu jika sudah tersedia
+                    const response = await fetch("http://127.0.0.1:8000/api/auth/forgot-password", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ identifier })
+                    });
+
+                    if (response.ok) {
+                        forgotFeedback.style.color = "#287D55";
+                        forgotFeedback.textContent = "Jika akun terdaftar, tautan/instruksi reset kata sandi telah diproses.";
+                        forgotForm.reset();
+                    } else {
+                        forgotFeedback.style.color = "#C14F4F";
+                        forgotFeedback.textContent = "Gagal memproses permintaan. Pastikan server backend sudah mendukung endpoint reset password.";
+                    }
+                } catch (err) {
+                    forgotFeedback.style.color = "#C14F4F";
+                    forgotFeedback.textContent = "Endpoint reset password belum terhubung ke server.";
+                }
+            });
+        }
+    </script>
+</body>
+</html>

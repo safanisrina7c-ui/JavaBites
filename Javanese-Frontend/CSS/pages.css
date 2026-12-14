@@ -1,0 +1,1981 @@
+:root {
+    --deep-chocolate: #075B45;
+    --warm-brown: #147456;
+    --terracotta: #39A879;
+    --gold: #E5C875;
+    --champagne: #F5EBD0;
+    --warm-ivory: #FFFDF8;
+    --cream: #F4F8F2;
+
+    --primary: #075B45;
+    --secondary: #8BC9A5;
+    --accent: #E5C875;
+    --background: #F4F8F2;
+    --surface: #FFFFFF;
+    --mint: #D9F0E3;
+    --text-main: #194C3B;
+    --text-muted: #71877B;
+}
+
+
+/* =========================================================
+   2. HOME HERO
+========================================================= */
+
+.home-hero {
+    min-height: min(760px, 85svh);
+    display: flex;
+    align-items: center;
+    padding: 145px 0 80px;
+    color: var(--warm-ivory);
+    background-color: #286F78;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(17, 65, 83, 0.62) 0%,
+            rgba(28, 100, 116, 0.38) 48%,
+            rgba(17, 65, 83, 0.50) 100%
+        ),
+        url("http://127.0.0.1:8000/gambar%20makanan/jawa%20tengah/gudeg%20jogja.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.home-hero-content {
+    max-width: 860px;
+}
+
+.home-hero .eyebrow {
+    color: #F5E9CE;
+    letter-spacing: 2.5px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.home-hero h1 {
+    max-width: 800px;
+    margin: 22px 0 16px;
+    color: #FFFFFF;
+    font: 600 clamp(48px, 8vw, 84px)/1.02 var(--serif);
+    letter-spacing: -1.5px;
+    text-shadow: 0 4px 25px rgba(0, 0, 0, 0.15);
+}
+
+.home-hero h1 em {
+    color: #F2D17B;
+    font-style: normal;
+}
+
+.home-hero-content > p {
+    max-width: 650px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* Search Beranda */
+
+.home-search {
+    width: min(680px, 100%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+    padding: 8px;
+    background: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 999px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+    transition: box-shadow 0.25s ease;
+}
+
+.home-search:focus-within {
+    box-shadow:
+        0 0 0 4px rgba(121, 198, 154, 0.25),
+        0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.home-search input {
+    min-width: 0;
+    flex: 1;
+    padding: 0 20px;
+    color: var(--text-main);
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font-size: 13px;
+}
+
+.home-search input::placeholder {
+    color: #87999A;
+}
+
+.home-search .button {
+    min-height: 48px;
+    margin: 0;
+    padding: 0 28px;
+    border-radius: 999px;
+}
+
+
+/* =========================================================
+   3. GENERAL PAGE SECTIONS
+========================================================= */
+
+.page-section {
+    padding: 85px 0;
+    background: var(--background);
+}
+
+.page-section-ivory {
+    background: var(--warm-ivory);
+}
+
+.page-section .section-heading {
+    display: flex;
+    align-items: end;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 20px;
+    text-align: left;
+}
+
+.page-section .section-heading h2 {
+    color: var(--text-main);
+    font: 600 clamp(30px, 4vw, 44px)/1.12 var(--serif);
+}
+
+.page-section .section-heading .eyebrow {
+    color: var(--primary);
+    letter-spacing: 2px;
+}
+
+.loading-note {
+    color: var(--primary);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.error-note {
+    padding: 18px;
+    color: #874C3F;
+    background: #FFF2ED;
+    border: 1px solid #EBD1C7;
+    border-radius: 12px;
+}
+
+
+/* =========================================================
+   4. REGION CHIPS
+========================================================= */
+
+.floating-chips {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, auto);
+    gap: 12px;
+    padding: 4px 4px 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    touch-action: pan-x;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.floating-chips::-webkit-scrollbar {
+    display: none;
+}
+
+.region-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-width: 190px;
+    height: 44px;
+    padding: 0 20px;
+    color: var(--primary);
+    background: #FFFFFF;
+    border: 1px solid #DCEAE6;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(36, 75, 85, 0.06);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    scroll-snap-align: start;
+    transition: all 0.25s ease;
+}
+
+.region-chip:hover {
+    transform: translateY(-3px);
+    color: #FFFFFF;
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 12px 24px rgba(40, 111, 120, 0.18);
+}
+
+
+/* =========================================================
+   5. INVITATION CARD
+========================================================= */
+
+.home-invitation {
+    padding: 45px 0;
+    background: #E8F1EE;
+}
+
+.invitation-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: clamp(28px, 5vw, 52px);
+    color: #FFFFFF;
+    background: linear-gradient(115deg, #245E68, #398D83);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 22px;
+    box-shadow: 0 15px 35px rgba(36, 75, 85, 0.14);
+}
+
+.invitation-card .eyebrow {
+    color: var(--champagne);
+    letter-spacing: 2px;
+}
+
+.invitation-card h2 {
+    margin: 12px 0;
+    color: #FFFFFF;
+    font: 600 clamp(31px, 4.5vw, 48px)/1.1 var(--serif);
+}
+
+.invitation-card p {
+    max-width: 620px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.invitation-card .button {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+
+/* =========================================================
+   6. HOME PLACE CARDS
+========================================================= */
+
+.home-place-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.home-place-card {
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #E4EBE7;
+    border-radius: 17px;
+    box-shadow: 0 7px 24px rgba(36, 75, 85, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-place-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 35px rgba(36, 75, 85, 0.13);
+}
+
+.home-place-card > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.home-place-card:hover > img {
+    transform: scale(1.04);
+}
+
+.home-place-card > div {
+    padding: 22px;
+}
+
+.home-place-card span {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.home-place-card h3 {
+    margin: 9px 0 14px;
+    color: var(--text-main);
+    font: 600 23px var(--serif);
+}
+
+.home-place-card a {
+    color: #398D83;
+    font-size: 11px;
+    font-weight: 700;
+    transition: color 0.2s ease;
+}
+
+.home-place-card a:hover {
+    color: var(--terracotta);
+}
+
+.home-place-grid .static-place-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    padding: 22px;
+}
+
+.home-place-grid .place-address {
+    width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.home-place-grid .place-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #EDF2EF;
+}
+
+.home-place-grid .place-actions .place-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 12px 20px;
+    color: #FFFFFF;
+    background: #287D70;
+    border: 1px solid #287D70;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.home-place-grid .place-actions .place-button:hover {
+    transform: translateY(-2px);
+    color: #FFFFFF;
+    background: #1D6258;
+    border-color: #1D6258;
+}
+
+.place-disclaimer {
+    margin: 18px 0 0;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   7. PAGE MAIN AND PAGE HEADING
+========================================================= */
+
+.page-main {
+    min-height: calc(100vh - 155px);
+    padding-top: 88px;
+}
+
+.page-heading {
+    padding: 70px 0 40px;
+    background: linear-gradient(120deg, #E3F0EC, #F6F4E9);
+}
+
+.page-heading .eyebrow {
+    color: var(--primary);
+    letter-spacing: 2px;
+}
+
+.page-heading h1 {
+    max-width: 900px;
+    margin: 14px 0;
+    color: var(--text-main);
+    font: 600 clamp(42px, 7vw, 72px)/1.05 var(--serif);
+    text-shadow: none;
+}
+
+.page-heading p {
+    max-width: 760px;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.page-content {
+    padding: 48px 0 80px;
+}
+
+
+/* =========================================================
+   8. UTILITY PAGE
+========================================================= */
+
+.utility-page-card {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(26px, 5vw, 45px);
+    background: #FFFFFF;
+    border: 1px solid #E4EBE7;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(36, 75, 85, 0.07);
+}
+
+.utility-page-card h2 {
+    margin: 10px 0;
+    color: var(--text-main);
+    font: 600 clamp(26px, 4vw, 38px)/1.1 var(--serif);
+}
+
+.utility-page-card p {
+    max-width: 600px;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.utility-page-card .button {
+    margin-top: 8px;
+}
+
+
+/* =========================================================
+   9. SEARCH AND FILTER TOOLBAR
+========================================================= */
+
+.browse-toolbar {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(180px, 260px);
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.region-toolbar {
+    grid-template-columns:
+        minmax(220px, 1fr)
+        minmax(180px, 230px)
+        minmax(220px, 1.3fr);
+}
+
+.browse-toolbar input,
+.browse-toolbar select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    color: var(--text-main);
+    background: #FFFFFF;
+    border: 1px solid #DCE8E4;
+    border-radius: 11px;
+    font: 12px var(--sans);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.browse-toolbar input:focus,
+.browse-toolbar select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(40, 111, 120, 0.12);
+}
+
+.browse-status {
+    min-height: 20px;
+    margin: -12px 0 18px;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   10. PROVINCE FILTER
+========================================================= */
+
+.province-filter {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 20px;
+    padding: 24px 26px;
+    background: #FFFFFF;
+    border: 1px solid #DCEBE6;
+    border-radius: 18px;
+    box-shadow: 0 6px 22px rgba(35, 83, 70, 0.055);
+}
+
+.province-filter label {
+    display: block;
+    margin-bottom: 12px;
+    color: #244B55;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.province-filter select {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    color: #244B55;
+    background: #FAFFFD;
+    border: 1px solid #CBDed7;
+    border-radius: 11px;
+    font: inherit;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.province-filter select:hover {
+    border-color: #79B9A4;
+}
+
+.province-filter select:focus {
+    border-color: #287D70;
+    box-shadow: 0 0 0 4px rgba(40, 125, 112, 0.11);
+}
+
+.province-filter select:disabled,
+.place-filter select:disabled,
+.place-filter input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#province-hint {
+    margin: 12px 0 0;
+    color: #718B82;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   11. PROVINCE BLOCK
+========================================================= */
+
+.province-block {
+    margin-top: 38px;
+}
+
+.province-block h2 {
+    margin: 0 0 20px;
+    color: var(--text-main);
+    font: 600 30px var(--serif);
+}
+
+.province-filter button {
+    min-height: 38px;
+    padding: 0 17px;
+    color: var(--primary);
+    background: #FFFFFF;
+    border: 1px solid #DCE8E4;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.province-filter button[aria-pressed="true"],
+.province-filter button:hover {
+    color: #FFFFFF;
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+
+/* =========================================================
+   12. REGION CARDS
+========================================================= */
+
+.area-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.area-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 250px;
+    overflow: hidden;
+    padding: 24px;
+    color: #FFFFFF;
+    background-color: var(--primary);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 18px;
+    box-shadow: 0 9px 25px rgba(36, 75, 85, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.area-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(18, 60, 70, 0.02) 0%,
+        rgba(18, 60, 70, 0.15) 45%,
+        rgba(18, 60, 70, 0.82) 100%
+    );
+}
+
+.area-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.area-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 32px rgba(36, 75, 85, 0.18);
+}
+
+.area-card span {
+    color: #F5DFA9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.area-card h3 {
+    margin: 8px 0 5px;
+    color: #FFFFFF;
+    font: 600 27px var(--serif);
+}
+
+.area-card p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 11px;
+}
+
+.area-food-list {
+    margin: 10px 0 0;
+    padding-left: 17px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.area-food-list li + li {
+    margin-top: 3px;
+}
+
+.area-card .area-food-empty {
+    margin-top: 7px;
+    color: #F5DFA9;
+    font-style: italic;
+}
+
+
+/* =========================================================
+   13. CULINARY CATALOG
+========================================================= */
+
+.category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 27px;
+}
+
+.category-tab {
+    min-width: 100px;
+    padding: 11px 20px;
+    color: #557365;
+    background: #FFFFFF;
+    border: 1px solid #DCE9DF;
+    border-radius: 30px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.category-tab:hover {
+    transform: translateY(-2px);
+    border-color: #8BC9A5;
+}
+
+.category-tab.active {
+    color: #FFFFFF;
+    background: #075B45;
+    border-color: #075B45;
+    box-shadow: 0 6px 16px rgba(7, 91, 69, 0.16);
+}
+
+.catalog-filters {
+    grid-template-columns:
+        minmax(200px, 1fr)
+        repeat(2, minmax(150px, 220px));
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.catalog-grid .food-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #E7EEE7;
+    border-radius: 19px;
+    box-shadow: 0 7px 24px rgba(31, 77, 54, 0.055);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: culinaryCardIn 0.5s ease both;
+}
+
+.catalog-grid .food-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 34px rgba(31, 77, 54, 0.12);
+}
+
+.catalog-grid .food-image {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: #E9F1E9;
+}
+
+.catalog-grid .food-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s ease;
+}
+
+.catalog-grid .food-card:hover .food-image img {
+    transform: scale(1.06);
+}
+
+.catalog-grid .food-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 19px 20px 21px;
+}
+
+.catalog-grid .food-label {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 6px 11px;
+    color: #287B54;
+    background: #EAF5ED;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.catalog-grid .food-details h2,
+.catalog-grid .food-details h3 {
+    margin: 0 0 8px;
+    color: #194C3B;
+    font: 600 25px/1.2 var(--serif);
+}
+
+.catalog-grid .food-meta {
+    margin-bottom: 10px;
+    color: #829286;
+    font-size: 11px;
+}
+
+.catalog-grid .history-copy {
+    display: -webkit-box;
+    min-height: 0;
+    margin: 0 0 17px;
+    overflow: hidden;
+    color: #718176;
+    font-size: 11px;
+    line-height: 1.8;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
+.catalog-grid .recipe-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    padding: 10px 15px;
+    color: #FFFFFF;
+    background: #075B45;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.catalog-grid .recipe-link:hover {
+    transform: translateX(3px);
+    background: #147456;
+}
+
+.catalog-grid .food-image.image-unavailable {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #E4F1E7, #F5F3E8);
+}
+
+.catalog-grid .food-image.image-unavailable::after {
+    content: "Foto kuliner";
+    color: #71877B;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   14. PAGINATION
+========================================================= */
+
+.pagination,
+.culinary-pagination {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    width: fit-content !important;
+    margin: 40px auto 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.page-button,
+.culinary-pagination button {
+    position: relative !important;
+    z-index: 1 !important;
+    min-height: 32px !important;
+    padding: 6px 16px !important;
+    overflow: hidden !important;
+    color: #075B45 !important;
+    background: #EAF5ED !important;
+    border: none !important;
+    outline: none !important;
+    border-radius: 999px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease !important;
+}
+
+.page-button:hover:not(:disabled),
+.culinary-pagination button:hover:not(:disabled) {
+    color: #FFFFFF !important;
+    background: #075B45 !important;
+    transform: translateY(-1px) !important;
+}
+
+.page-button:active:not(:disabled)::before,
+.page-button:focus:not(:disabled)::before,
+.culinary-pagination button:active:not(:disabled)::before,
+.culinary-pagination button:focus:not(:disabled)::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        from 0deg,
+        #075B45,
+        #39A879,
+        #E5C875,
+        #FFE66D,
+        #39A879,
+        #075B45
+    );
+    animation: lampuMuter 1.2s linear infinite;
+}
+
+.page-button:active:not(:disabled)::after,
+.page-button:focus:not(:disabled)::after,
+.culinary-pagination button:active:not(:disabled)::after,
+.culinary-pagination button:focus:not(:disabled)::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 2px;
+    background: #075B45;
+    border-radius: 999px;
+}
+
+.page-button:active:not(:disabled),
+.page-button:focus:not(:disabled),
+.culinary-pagination button:active:not(:disabled),
+.culinary-pagination button:focus:not(:disabled) {
+    color: #FFFFFF !important;
+    box-shadow: 0 0 14px rgba(229, 200, 117, 0.75) !important;
+}
+
+.page-button:disabled,
+.culinary-pagination button:disabled {
+    opacity: 0.38 !important;
+    color: #71877B !important;
+    background: #F4F8F2 !important;
+    border: none !important;
+    cursor: not-allowed !important;
+}
+
+.page-status {
+    min-width: 95px !important;
+    color: #194C3B !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+}
+
+@keyframes lampuMuter {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes culinaryCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   15. RESTAURANT AND UMKM - STATIC CARDS
+========================================================= */
+
+.static-place-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.static-place-card {
+    display: grid;
+    grid-template-columns:
+        minmax(180px, 0.8fr)
+        minmax(0, 1.2fr);
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #E4EBE7;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(36, 75, 85, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.static-place-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(36, 75, 85, 0.12);
+}
+
+.static-place-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 230px;
+    object-fit: cover;
+}
+
+.static-place-copy {
+    padding: 24px;
+}
+
+.static-place-copy > span {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.static-place-copy h2 {
+    margin: 9px 0;
+    color: var(--text-main);
+    font: 600 27px var(--serif);
+}
+
+.static-place-copy p {
+    margin: 0 0 12px;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.static-place-copy address {
+    margin-bottom: 16px;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-style: normal;
+    line-height: 1.8;
+}
+
+.static-place-copy .map-link {
+    min-height: 38px;
+}
+
+
+/* =========================================================
+   16. ABOUT PAGE CONTENT
+========================================================= */
+
+.about-hero {
+    min-height: 390px;
+    display: flex;
+    align-items: flex-end;
+    padding: 65px 0;
+    color: #FFFFFF;
+    background-color: var(--primary);
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(17, 65, 83, 0.65),
+            rgba(28, 100, 116, 0.3)
+        ),
+        url("https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=1600&q=85");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.about-hero .eyebrow {
+    color: var(--champagne);
+}
+
+.about-hero h1 {
+    max-width: 760px;
+    margin: 15px 0 0;
+    color: #FFFFFF;
+    font: 600 clamp(44px, 7vw, 74px)/1.05 var(--serif);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.about-copy {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 65px 0;
+}
+
+.about-copy h2 {
+    margin: 0 0 15px;
+    color: var(--text-main);
+    font: 600 36px var(--serif);
+}
+
+.about-copy p {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.about-values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 32px;
+}
+
+.about-value {
+    padding: 25px;
+    background: #FFFFFF;
+    border: 1px solid #E4EBE7;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(36, 75, 85, 0.05);
+    transition: transform 0.25s ease;
+}
+
+.about-value:hover {
+    transform: translateY(-4px);
+}
+
+.about-value h3 {
+    margin: 0 0 10px;
+    color: var(--primary);
+    font: 600 22px var(--serif);
+}
+
+.about-value p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   17. BUTTONS
+========================================================= */
+
+.button {
+    color: #173F36;
+    background-color: var(--secondary);
+    border-radius: 999px;
+    transition: all 0.25s ease;
+}
+
+.button:hover {
+    color: #FFFFFF;
+    background-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   18. RESTAURANT & UMKM - DISCOVERY
+========================================================= */
+
+.discovery-card {
+    position: relative;
+    overflow: hidden;
+    padding: 34px;
+    background: linear-gradient(135deg, #EAF5FA, #DFF3ED);
+    border: 1px solid rgba(40, 125, 112, 0.12);
+    border-radius: 22px;
+}
+
+.discovery-card h3 {
+    margin: 12px 0;
+    color: var(--text-main);
+    font-size: 1.65rem;
+}
+
+.discovery-card > p {
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+.origin-input-group {
+    margin-top: 24px;
+}
+
+.origin-input-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--text-main);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+#origin-address {
+    width: 100%;
+    min-height: 49px;
+    padding: 13px 16px;
+    color: #244B55;
+    background: #FFFFFF;
+    border: 1px solid #C8E2DC;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    transition: 0.25s ease;
+}
+
+#origin-address:focus {
+    outline: none;
+    border-color: #287D70;
+    box-shadow: 0 0 0 4px rgba(40, 125, 112, 0.10);
+}
+
+.input-description {
+    margin-top: 8px;
+    color: #66828A;
+    font-size: 0.8rem;
+}
+
+.location-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 20px;
+    padding: 13px 22px;
+    color: #FFFFFF;
+    background: #287D70;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.location-button:hover {
+    background: #1D6258;
+    transform: translateY(-2px);
+}
+
+.location-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+.location-status {
+    min-height: 22px;
+    margin-top: 14px;
+    color: #426B65;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.nearby-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.nearby-links[hidden] {
+    display: none;
+}
+
+
+/* =========================================================
+   19. MAP LINKS
+========================================================= */
+
+.map-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 15px;
+    color: #FFFFFF;
+    background: #287D70;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.map-link:hover {
+    color: #FFFFFF;
+    background: #1D6258;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   20. RESTAURANT MAP
+========================================================= */
+
+.restaurant-map-section {
+    margin: 55px 0;
+}
+
+.restaurant-map-section .section-heading {
+    margin-bottom: 20px;
+}
+
+.restaurant-map-section .section-heading h2 {
+    margin: 8px 0;
+    color: var(--text-main);
+}
+
+.restaurant-map-section .section-heading p {
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+#restaurant-map {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 400px;
+    height: 430px;
+    overflow: hidden;
+    background: #EAF5FA;
+    border: 1px solid #D7E9E4;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(36, 75, 85, 0.07);
+}
+
+.map-notice {
+    margin-top: 13px;
+    padding: 13px 16px;
+    color: #52766E;
+    background: #F0F8F5;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.map-popup p {
+    margin: 7px 0;
+}
+
+.map-popup a {
+    color: #287D70;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   21. RESTAURANT LIST
+========================================================= */
+
+.restaurant-list-section {
+    margin-top: 55px;
+    padding-top: 45px;
+    padding-bottom: 65px;
+}
+
+.restaurant-list-section .place-heading {
+    margin-bottom: 28px;
+}
+
+.restaurant-list-section .place-heading h2 {
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.restaurant-list-section .place-heading p {
+    max-width: 650px;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   22. RESTAURANT SEARCH AND FILTER
+========================================================= */
+
+.place-filter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
+.restaurant-list-section .place-filter {
+    grid-template-columns: minmax(0, 1fr) 230px;
+    margin-bottom: 25px;
+    padding: 18px;
+    background: #FFFFFF;
+    border: 1px solid #DCEBE6;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(35, 83, 70, 0.045);
+}
+
+.place-filter input,
+.place-filter select,
+.restaurant-list-section .place-filter input,
+.restaurant-list-section .place-filter select {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 16px;
+    color: #244B55;
+    background: #F8FCFA;
+    border: 1px solid #D7E7E2;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    transition: 0.25s ease;
+}
+
+.place-filter input:focus,
+.place-filter select:focus {
+    outline: none;
+    border-color: #287D70;
+    box-shadow: 0 0 0 4px rgba(40, 125, 112, 0.09);
+}
+
+.place-filter input::placeholder {
+    color: #91A8A4;
+}
+
+.restaurant-list-section .place-filter input::placeholder {
+    color: #9AAFA7;
+}
+
+.restaurant-list-section .place-filter :disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   23. DYNAMIC PLACE CARDS
+========================================================= */
+
+.restaurant-list-section .static-place-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+    margin-top: 20px;
+}
+
+.dynamic-place-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #E0ECE7;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(35, 83, 70, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dynamic-place-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(36, 75, 85, 0.10);
+}
+
+.place-card-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 155px;
+    color: #287D70;
+    background: linear-gradient(135deg, #DFF3ED, #EAF5FA);
+}
+
+.place-card-placeholder span {
+    font-size: 43px;
+}
+
+.place-card-placeholder small {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.dynamic-place-card .static-place-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+}
+
+.dynamic-place-card .static-place-copy > span {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: #287D70;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.dynamic-place-card .static-place-copy h2 {
+    margin: 0 0 10px;
+    color: #244B55;
+    font-size: 1.3rem;
+    line-height: 1.4;
+}
+
+.dynamic-place-card .static-place-copy p {
+    margin: 0 0 12px;
+    color: #66828A;
+    font-size: 0.87rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.dynamic-place-card .static-place-copy address {
+    margin: 0 0 16px;
+    color: #66828A;
+    font-size: 0.82rem;
+    font-style: normal;
+    line-height: 1.7;
+}
+
+.dynamic-place-card .map-link {
+    margin-top: auto;
+}
+
+
+/* Isi kartu dinamis */
+
+.place-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    height: 100%;
+    gap: 12px;
+}
+
+.place-type-label {
+    display: inline-flex;
+    align-self: flex-start;
+    width: fit-content;
+    padding: 6px 12px;
+    color: #287D70;
+    background: #E6F4EF;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.place-type-label.umkm {
+    color: #86651A;
+    background: #FFF5D9;
+}
+
+.place-card-content h3 {
+    margin: 0;
+    color: #244B55;
+    font-size: 18px;
+    line-height: 1.45;
+}
+
+.place-region {
+    margin: 0;
+    color: #287D70;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.place-address {
+    margin: 0;
+    color: #718B82;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.place-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #EDF2EF;
+}
+
+.place-card-actions a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 12px 20px;
+    color: #FFFFFF !important;
+    background: #287D70;
+    border: 1px solid #287D70;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: all 0.25s ease;
+}
+
+.place-card-actions a:hover {
+    color: #FFFFFF !important;
+    background: #1D6258;
+    border-color: #1D6258;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   24. EMPTY AND LOADING STATES
+========================================================= */
+
+.place-loading,
+.place-empty {
+    grid-column: 1 / -1;
+    padding: 35px 20px;
+    color: #66828A;
+    background: #F7FBF9;
+    border: 1px dashed #C9DFD8;
+    border-radius: 15px;
+    text-align: center;
+    line-height: 1.7;
+}
+
+.place-empty-state {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 235px;
+    padding: 35px 24px;
+    color: var(--text-muted);
+    background: #FFFFFF;
+    border: 1px dashed #C8DED4;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.place-empty-state span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 16px;
+    background: #E8F5EF;
+    border-radius: 50%;
+    font-size: 25px;
+}
+
+.place-empty-state h3 {
+    margin: 0 0 9px;
+    color: #244B55;
+    font-size: 19px;
+}
+
+.place-empty-state p {
+    max-width: 440px;
+    margin: 0;
+    color: #718B82;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.restaurant-list-section .place-empty-state {
+    grid-column: 1 / -1;
+}
+
+.restaurant-list-section .place-disclaimer {
+    margin-top: 25px;
+    color: #82958D;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   25. FOOTER
+   Footer tetap mengikuti desain dari CSS utama.
+========================================================= */
+
+footer {
+    background: #021D2F;
+    color: #FFFFFF;
+}
+
+
+/* =========================================================
+   26. RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 960px) {
+    .home-hero {
+        min-height: 78svh;
+        background-position: center;
+    }
+
+    .page-main {
+        padding-top: 118px;
+    }
+
+    .home-place-grid,
+    .area-grid,
+    .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .static-place-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .restaurant-list-section .static-place-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .discovery-card {
+        padding: 25px;
+    }
+
+    .static-place-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .place-filter,
+    .restaurant-list-section .place-filter {
+        grid-template-columns: 1fr;
+    }
+
+    #restaurant-map {
+        height: 360px;
+        min-height: 360px;
+    }
+
+    .dynamic-place-card .static-place-copy {
+        padding: 17px;
+    }
+}
+
+
+/* =========================================================
+   27. RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 640px) {
+    .home-hero {
+        min-height: 72svh;
+        padding: 142px 0 58px;
+        background-position: center;
+    }
+
+    .home-hero h1 {
+        font-size: clamp(43px, 13vw, 64px);
+        letter-spacing: -0.5px;
+    }
+
+    .home-hero-content > p {
+        font-size: 12px;
+    }
+
+    .home-search {
+        border-radius: 15px;
+    }
+
+    .home-search input {
+        padding: 0 10px;
+        font-size: 11px;
+    }
+
+    .home-search .button {
+        padding: 0 16px;
+    }
+
+    .page-section {
+        padding: 58px 0;
+    }
+
+    .page-section .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .invitation-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .home-place-grid,
+    .area-grid,
+    .catalog-grid,
+    .about-values {
+        grid-template-columns: 1fr;
+    }
+
+    .page-main {
+        padding-top: 108px;
+    }
+
+    .page-heading {
+        padding: 45px 0 28px;
+    }
+
+    .page-content {
+        padding: 30px 0 58px;
+    }
+
+    .browse-toolbar,
+    .catalog-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .static-place-card {
+        grid-template-columns: 1fr;
+    }
+
+    .static-place-card img {
+        height: 210px;
+        min-height: 0;
+    }
+
+    .about-hero {
+        min-height: 320px;
+    }
+
+    .about-copy {
+        padding: 45px 0;
+    }
+
+    .area-card {
+        min-height: 220px;
+    }
+
+    .category-tabs {
+        justify-content: flex-start;
+    }
+
+    .catalog-grid .food-image {
+        height: 220px;
+    }
+
+    .restaurant-list-section {
+        padding-top: 30px;
+    }
+
+    .province-filter {
+        padding: 19px;
+    }
+
+    .restaurant-list-section .place-filter {
+        padding: 14px;
+    }
+
+    .restaurant-list-section .static-place-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .restaurant-list-section .dynamic-place-card {
+        padding: 19px;
+    }
+
+    #restaurant-map {
+        height: 320px;
+        min-height: 320px;
+        border-radius: 15px;
+    }
+
+    .nearby-links {
+        flex-direction: column;
+    }
+
+    .nearby-links .map-link,
+    .location-button {
+        width: 100%;
+    }
+
+    .dynamic-place-card .static-place-copy h2 {
+        font-size: 1.2rem;
+    }
+
+    .place-card-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .place-card-actions a {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   28. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 520px) {
+    .discovery-card {
+        padding: 21px;
+        border-radius: 17px;
+    }
+
+    .discovery-card h3 {
+        font-size: 1.35rem;
+    }
+
+    .restaurant-list-section .dynamic-place-card {
+        padding: 19px;
+    }
+
+    .dynamic-place-card .static-place-copy {
+        padding: 17px;
+    }
+}
+
+
+/* =========================================================
+   29. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* CTA — TYPOGRAPHY LEBIH BESAR */
+
+.section-cta .cta-content {
+    max-width: 1000px;
+    width: 100%;
+}
+
+.section-cta .cta-content h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(3.5rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin-bottom: 25px;
+}
+
+.section-cta .cta-content p {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    margin-bottom: 38px;
+}
+
+.section-cta .cta-content .btn-gold {
+    font-size: 1.1rem;
+    padding: 18px 36px;
+}
+
+@media (max-width: 768px) {
+    .section-cta .cta-content h2 {
+        font-size: 2.6rem;
+    }
+
+    .section-cta .cta-content p {
+        font-size: 1.05rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-cta .cta-content h2 {
+        font-size: 2.1rem;
+    }
+}

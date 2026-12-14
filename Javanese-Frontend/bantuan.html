@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#172B4D">
+
+    <title>Kontak Bantuan | Javanese Bites</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS GLOBAL -->
+    <link rel="stylesheet" href="CSS/index.css">
+    <link rel="stylesheet" href="CSS/pages.css">
+    <link rel="stylesheet" href="CSS/motion.css">
+
+    <!-- CSS KHUSUS BANTUAN -->
+    <link rel="stylesheet" href="CSS/bantuan.css">
+
+</head>
+
+<body data-page="bantuan">
+
+    <!-- =====================================
+         HEADER / NAVBAR
+    ====================================== -->
+
+    <header class="topbar">
+
+        <nav class="container nav">
+
+            <!-- LOGO -->
+            <a class="brand" href="beranda.html">
+                <span class="brand-name">
+                    Javanese <span>Bites</span>
+                </span>
+            </a>
+
+            <!-- MENU NAVIGASI -->
+            <div class="nav-links" id="nav-links">
+
+                <a href="beranda.html">Beranda</a>
+
+                <a href="jelajahi.html">Jelajahi Daerah</a>
+
+                <a href="kuliner.html">Kuliner Populer</a>
+
+                <a href="restoran.html">Restoran &amp; UMKM</a>
+
+                <a href="chef.html">Chef</a>
+
+                <a href="tentang.html">Tentang Kami</a>
+
+            </div>
+
+            <!-- MENU PROFIL -->
+            <div class="nav-tools">
+
+                <a class="nav-action"
+                   id="profile-trigger"
+                   href="login.html">
+
+                    <span id="profile-label">Masuk</span>
+
+                </a>
+
+                <button
+                    class="menu-toggle"
+                    type="button"
+                    aria-label="Buka menu"
+                    aria-controls="utility-menu"
+                    aria-expanded="false">
+
+                    ☰
+
+                </button>
+
+                <div class="utility-menu"
+                     id="utility-menu"
+                     hidden>
+
+                    <a href="favorit.html">Favorit Saya</a>
+
+                    <a href="bantuan.html">Kontak Bantuan</a>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================
+         HERO SECTION
+    ====================================== -->
+
+    <section class="help-hero">
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                PUSAT BANTUAN JAVANESE BITES
+            </span>
+
+            <h1>
+                Kami Siap <span>Membantu Anda.</span>
+            </h1>
+
+            <p>
+                Punya pertanyaan, mengalami kendala, atau ingin
+                memberikan masukan? Jangan ragu untuk menghubungi
+                kami. Kami siap membantu pengalaman Anda
+                menjelajahi kekayaan kuliner Jawa.
+            </p>
+
+            <div class="hero-line"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         KONTEN UTAMA
+    ====================================== -->
+
+    <main class="help-main">
+
+        <div class="help-container">
+
+
+            <!-- INTRO CARD -->
+
+            <section class="help-intro">
+
+                <div class="intro-left">
+
+                    <div class="intro-icon">
+                        💬
+                    </div>
+
+                    <div class="intro-text">
+
+                        <h3>
+                            Selamat Datang di Pusat Bantuan!
+                        </h3>
+
+                        <p>
+                            Temukan informasi atau sampaikan kendala
+                            yang Anda alami melalui layanan kami.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <span class="intro-tag">
+                    JAVANESE BITES SUPPORT
+                </span>
+
+            </section>
+
+
+            <!-- =====================================
+                 KATEGORI BANTUAN
+            ====================================== -->
+
+            <section class="category-section">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">
+                        PUSAT INFORMASI
+                    </span>
+
+                    <h2>
+                        Apa yang Bisa Kami Bantu?
+                    </h2>
+
+                    <p>
+                        Pilih kategori yang sesuai dengan pertanyaan
+                        atau kendala yang Anda alami.
+                    </p>
+
+                </div>
+
+
+                <div class="category-grid">
+
+                    <div class="category-card"
+                         data-category="akun"
+                         role="button"
+                         tabindex="0">
+
+                        <div class="category-icon">👤</div>
+
+                        <h3>Masalah Akun</h3>
+
+                        <p>
+                            Login, registrasi, dan profil pengguna.
+                        </p>
+
+                    </div>
+
+
+                    <div class="category-card"
+                         data-category="kuliner"
+                         role="button"
+                         tabindex="0">
+
+                        <div class="category-icon">🍜</div>
+
+                        <h3>Informasi Kuliner</h3>
+
+                        <p>
+                            Informasi makanan dan resep tradisional.
+                        </p>
+
+                    </div>
+
+
+                    <div class="category-card"
+                         data-category="kelas"
+                         role="button"
+                         tabindex="0">
+
+                        <div class="category-icon">👨‍🍳</div>
+
+                        <h3>Kelas Memasak</h3>
+
+                        <p>
+                            Pendaftaran, jadwal, dan pembayaran.
+                        </p>
+
+                    </div>
+
+
+                    <div class="category-card"
+                         data-category="saran"
+                         role="button"
+                         tabindex="0">
+
+                        <div class="category-icon">💡</div>
+
+                        <h3>Saran &amp; Masukan</h3>
+
+                        <p>
+                            Kritik dan ide pengembangan website.
+                        </p>
+
+                    </div>
+
+
+                    <div class="category-card"
+                         data-category="kendala"
+                         role="button"
+                         tabindex="0">
+
+                        <div class="category-icon">⚠️</div>
+
+                        <h3>Laporkan Kesalahan</h3>
+
+                        <p>
+                            Bug dan masalah pada website.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 KONTAK DAN FORMULIR
+            ====================================== -->
+
+            <section class="contact-grid"
+                     id="contact-section">
+
+
+                <!-- INFORMASI KONTAK -->
+
+                <div class="contact-info">
+
+                    <span class="eyebrow">
+                        LET'S CONNECT
+                    </span>
+
+                    <h2>
+                        Hubungi Kami
+                    </h2>
+
+                    <p class="description">
+                        Kami senang mendengar pertanyaan, pengalaman,
+                        maupun masukan dari Anda. Mari bersama-sama
+                        mengembangkan Javanese Bites.
+                    </p>
+
+
+                    <div class="contact-list">
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">
+                                📩
+                            </div>
+
+                            <div>
+                                <h4>Layanan Bantuan</h4>
+
+                                <p>
+                                    Pertanyaan dan pengaduan pengguna.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">
+                                🍽️
+                            </div>
+
+                            <div>
+                                <h4>Informasi Kuliner</h4>
+
+                                <p>
+                                    Seputar kuliner tradisional Jawa.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">
+                                ⏱️
+                            </div>
+
+                            <div>
+                                <h4>Layanan Pengaduan</h4>
+
+                                <p>
+                                    Sampaikan kendala melalui formulir bantuan.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="contact-divider"></div>
+
+
+                    <div class="contact-note">
+
+                        <strong>Javanese Bites</strong>
+
+                        <br>
+
+                        Mengenal, menjelajahi, dan melestarikan
+                        kekayaan kuliner tradisional Jawa melalui
+                        satu platform digital.
+
+                    </div>
+
+                </div>
+
+
+                <!-- FORMULIR PESAN -->
+
+                <div class="contact-form">
+
+                    <div class="form-header">
+
+                        <span class="eyebrow">
+                            CUSTOMER SUPPORT
+                        </span>
+
+                        <h2>Kirim Pesan</h2>
+
+                        <p>
+                            Ceritakan pertanyaan atau kendala yang
+                            Anda alami agar kami dapat membantu
+                            menemukan solusi terbaik.
+                        </p>
+
+                    </div>
+
+
+                    <form id="contact-form">
+
+                        <div class="form-group">
+
+                            <label for="name">
+                                Nama Lengkap
+                            </label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="nama"
+                                placeholder="Masukkan nama lengkap"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Alamat Email
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="nama@email.com"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="category">
+                                Kategori Bantuan
+                            </label>
+
+                            <select
+                                id="category"
+                                name="kategori"
+                                required>
+
+                                <option value="">
+                                    Pilih kategori bantuan
+                                </option>
+
+                                <option value="akun">
+                                    Masalah Akun
+                                </option>
+
+                                <option value="kuliner">
+                                    Informasi Kuliner
+                                </option>
+
+                                <option value="kelas">
+                                    Kelas Memasak
+                                </option>
+
+                                <option value="saran">
+                                    Saran dan Masukan
+                                </option>
+
+                                <option value="kendala">
+                                    Laporkan Kesalahan
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="subject">
+                                Subjek Pesan
+                            </label>
+
+                            <input
+                                type="text"
+                                id="subject"
+                                name="subjek"
+                                placeholder="Contoh: Kendala saat login"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="message">
+                                Isi Pesan
+                            </label>
+
+                            <textarea
+                                id="message"
+                                name="pesan"
+                                placeholder="Tuliskan pertanyaan atau kendala Anda secara lengkap..."
+                                required></textarea>
+
+                        </div>
+
+
+                        <button type="submit" class="submit-btn">
+
+                            Kirim Pesan <span>→</span>
+
+                        </button>
+
+
+                        <div class="form-hint">
+
+                            <span>🔒</span>
+
+                            <span>
+                                <strong>Privasi pengguna:</strong>
+                                Pengiriman pesan ditujukan untuk
+                                pengguna yang sudah login.
+                            </span>
+
+                        </div>
+
+
+                        <div class="form-message"
+                             id="form-message"
+                             role="status"
+                             aria-live="polite">
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 JAM OPERASIONAL
+            ====================================== -->
+
+            <section class="operational-section">
+
+                <div class="operational-card">
+
+                    <div class="operational-left">
+
+                        <div class="operational-icon">
+                            <span>◷</span>
+                        </div>
+
+                        <div class="operational-heading">
+
+                            <span class="eyebrow">
+                                WAKTU LAYANAN
+                            </span>
+
+                            <h2>
+                                Jam Operasional
+                            </h2>
+
+                            <p>
+                                Kami siap membantu Anda selama
+                                jam pelayanan berlangsung.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="operational-schedule">
+
+                        <div class="operational-row">
+
+                            <div class="day-info">
+                                <span class="day-dot"></span>
+                                <span>Senin – Sabtu</span>
+                            </div>
+
+                            <strong>
+                                10.00 – 19.00 WIB
+                            </strong>
+
+                        </div>
+
+
+                        <div class="operational-row">
+
+                            <div class="day-info">
+                                <span class="day-dot closed-dot"></span>
+                                <span>Minggu</span>
+                            </div>
+
+                            <strong class="closed">
+                                Tutup
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 FAQ
+            ====================================== -->
+
+            <section class="faq-section">
+
+                <div class="faq-heading">
+
+                    <span class="eyebrow">
+                        FREQUENTLY ASKED QUESTIONS
+                    </span>
+
+                    <h2>
+                        Pertanyaan Umum
+                    </h2>
+
+                    <p>
+                        Temukan jawaban dari beberapa pertanyaan
+                        yang sering diajukan pengguna.
+                    </p>
+
+                </div>
+
+
+                <div class="faq-list">
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Bagaimana cara membuat akun Javanese Bites?
+                        </summary>
+
+                        <p>
+                            Anda dapat membuat akun melalui halaman
+                            registrasi. Lengkapi informasi yang
+                            diperlukan untuk mendaftarkan akun pengguna.
+                        </p>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Bagaimana cara menyimpan kuliner favorit?
+                        </summary>
+
+                        <p>
+                            Login terlebih dahulu, kemudian tekan ikon
+                            favorit pada kuliner yang ingin disimpan.
+                            Kuliner tersebut akan masuk ke daftar
+                            favorit akun Anda.
+                        </p>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Bagaimana cara memberikan ulasan kuliner?
+                        </summary>
+
+                        <p>
+                            Buka halaman kuliner atau resep yang ingin
+                            Anda ulas. Setelah login, gunakan fitur
+                            ulasan untuk memberikan penilaian dan komentar.
+                        </p>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Bagaimana cara mengikuti kelas memasak?
+                        </summary>
+
+                        <p>
+                            Buka halaman kelas memasak, pilih kelas
+                            yang tersedia, kemudian ikuti proses
+                            pendaftaran dan pembayaran.
+                        </p>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Bagaimana cara mengetahui status pembayaran?
+                        </summary>
+
+                        <p>
+                            Anda dapat memeriksa status pembayaran
+                            melalui halaman riwayat kelas pada
+                            akun pengguna.
+                        </p>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Bagaimana jika menemukan kesalahan website?
+                        </summary>
+
+                        <p>
+                            Anda dapat menyampaikan kendala melalui
+                            formulir bantuan. Pilih kategori
+                            Laporkan Kesalahan dan jelaskan masalah
+                            yang ditemukan.
+                        </p>
+
+                    </details>
+
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+        <div class="container footer-inner">
+
+            <a class="footer-brand" href="beranda.html">
+                Javanese Bites
+            </a>
+
+            <a href="admin-login.html">
+                Masuk Admin
+            </a>
+
+            <span>
+                © 2026 Javanese Bites. All Rights Reserved.
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================
+         JAVASCRIPT GLOBAL
+    ====================================== -->
+
+    <script src="Java-Script/api.js"></script>
+    <script src="Java-Script/site-nav.js"></script>
+
+
+    <!-- =====================================
+         JAVASCRIPT HALAMAN BANTUAN
+    ====================================== -->
+
+    <script>
+
+        // =================================
+        // PILIH KATEGORI BANTUAN
+        // =================================
+
+        const categoryCards =
+            document.querySelectorAll(".category-card");
+
+        const categorySelect =
+            document.querySelector("#category");
+
+
+        function selectCategory(card) {
+
+            categoryCards.forEach(item => {
+                item.classList.remove("active");
+            });
+
+            card.classList.add("active");
+
+            categorySelect.value = card.dataset.category;
+
+            document.querySelector("#contact-section")
+                .scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+        }
+
+
+        categoryCards.forEach(card => {
+
+            card.addEventListener("click", () => {
+                selectCategory(card);
+            });
+
+            card.addEventListener("keydown", event => {
+
+                if (event.key === "Enter" || event.key === " ") {
+
+                    event.preventDefault();
+                    selectCategory(card);
+
+                }
+
+            });
+
+        });
+
+
+        // =================================
+        // SINKRONISASI PILIHAN FORM
+        // =================================
+
+        categorySelect.addEventListener("change", () => {
+
+            categoryCards.forEach(card => {
+
+                card.classList.toggle(
+                    "active",
+                    card.dataset.category === categorySelect.value
+                );
+
+            });
+
+        });
+
+
+        // =================================
+        // FAQ ACCORDION
+        // =================================
+
+        const faqItems =
+            document.querySelectorAll(".faq-item");
+
+
+        faqItems.forEach(item => {
+
+            item.addEventListener("toggle", () => {
+
+                if (item.open) {
+
+                    faqItems.forEach(other => {
+
+                        if (other !== item) {
+                            other.open = false;
+                        }
+
+                    });
+
+                }
+
+            });
+
+        });
+
+
+        // =================================
+        // KIRIM PESAN KE DATABASE
+        // =================================
+
+        const contactForm =
+            document.querySelector("#contact-form");
+
+        const formMessage =
+            document.querySelector("#form-message");
+
+
+        contactForm.addEventListener("submit", async event => {
+            event.preventDefault();
+
+            const submitButton =
+                contactForm.querySelector(".submit-btn");
+
+            const payload = Object.fromEntries(
+                new FormData(contactForm).entries()
+            );
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Mengirim...";
+            formMessage.style.display = "block";
+            formMessage.className = "form-message";
+            formMessage.textContent = "Pesan sedang dikirim...";
+
+            try {
+                const result =
+                    await window.JavaneseBitesApi.createSupportMessage(payload);
+
+                formMessage.classList.add("is-success");
+                formMessage.textContent =
+                    result.message ||
+                    "Pesan bantuan berhasil dikirim. Admin akan meninjau pesan Anda.";
+                contactForm.reset();
+                categoryCards.forEach(card =>
+                    card.classList.remove("active")
+                );
+            } catch (error) {
+                formMessage.classList.add("is-error");
+                formMessage.textContent =
+                    error.message ||
+                    "Pesan belum dapat dikirim. Silakan coba kembali.";
+            } finally {
+                submitButton.disabled = false;
+                submitButton.innerHTML =
+                    "Kirim Pesan <span>→</span>";
+            }
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#104E5A">
+    <meta name="description" content="Jelajahi makanan, jajanan, minuman, resep, dan cerita kuliner Jawa.">
+
+    <title>Kuliner Populer — Javanese Bites</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="CSS/index.css">
+    <link rel="stylesheet" href="CSS/pages.css">
+    <link rel="stylesheet" href="CSS/motion.css">
+    <link rel="stylesheet" href="CSS/booking-modal.css">
+
+    <!-- MIDTRANS SNAP SANDBOX -->
+    <script
+        src="https://app.sandbox.midtrans.com/snap/snap.js"
+        data-client-key="Mid-client-3HLeWiDJ4g5_oKCq"
+    ></script>
+</head>
+
+<body data-page="culinary">
+
+    <!-- NAVBAR -->
+    <header class="topbar">
+        <nav class="container nav" aria-label="Navigasi utama">
+
+            <a
+                class="brand"
+                href="beranda.html"
+                aria-label="Javanese Bites, beranda"
+            >
+                <img
+                    class="brand-mark"
+                    src="http://localhost:8000/Logo/logo%20javanese%20bites.jpg"
+                    alt=""
+                >
+                <span class="brand-name">
+                    Javanese <span>Bites</span>
+                </span>
+            </a>
+
+            <div class="nav-links" id="nav-links">
+                <a href="beranda.html">Beranda</a>
+                <a href="jelajahi.html">Jelajahi Daerah</a>
+                <a href="kuliner.html" aria-current="page">Kuliner Populer</a>
+                <a href="restoran.html">Restoran &amp; UMKM</a>
+                <a href="chef.html">Chef</a>
+                <a href="tentang.html">Tentang Kami</a>
+            </div>
+
+            <div class="nav-tools">
+
+                <a
+                    class="nav-action"
+                    id="profile-trigger"
+                    href="login.html"
+                    aria-label="Masuk sebagai pengguna"
+                >
+                    <span id="profile-label">Masuk</span>
+                </a>
+
+                <button
+                    class="menu-toggle"
+                    type="button"
+                    aria-label="Buka menu lainnya"
+                    aria-controls="utility-menu"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+                <div class="utility-menu" id="utility-menu" hidden>
+                    <a href="favorit.html">Favorit Saya</a>
+                    <a href="bantuan.html">Kontak Bantuan</a>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- KONTEN UTAMA -->
+    <main class="page-main">
+
+        <!-- JUDUL HALAMAN -->
+        <section class="page-heading">
+            <div class="container">
+
+                <span class="eyebrow">
+                    Cerita dari dapur ke dapur
+                </span>
+
+                <h1>Kenalan dengan yang Legendaris</h1>
+
+                <p>
+                    Jelajahi kuliner Jawa berdasarkan kategori dan asal daerah.
+                    Buka detail untuk membaca sejarah serta resep yang tersedia.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- DAFTAR KULINER -->
+        <section class="page-content">
+            <div class="container">
+
+                <!-- FILTER PENCARIAN -->
+                <div class="browse-toolbar catalog-filters">
+
+                    <input
+                        type="search"
+                        id="culinary-search"
+                        placeholder="Cari kuliner, resep, atau cerita..."
+                        aria-label="Cari kuliner"
+                    >
+
+                    <select
+                        id="culinary-region"
+                        aria-label="Filter asal daerah"
+                    >
+                        <option value="">Semua daerah</option>
+                    </select>
+
+                    <select
+                        id="culinary-province"
+                        aria-label="Filter provinsi"
+                    >
+                        <option value="">Semua provinsi</option>
+                    </select>
+
+                </div>
+
+
+                <!-- FILTER KATEGORI -->
+                <div
+                    class="category-tabs"
+                    role="group"
+                    aria-label="Filter kategori kuliner"
+                >
+
+                    <button
+                        class="category-tab active"
+                        type="button"
+                        data-category="Semua"
+                        aria-pressed="true"
+                    >
+                        Semua
+                    </button>
+
+                    <button
+                        class="category-tab"
+                        type="button"
+                        data-category="Makanan"
+                        aria-pressed="false"
+                    >
+                        Makanan
+                    </button>
+
+                    <button
+                        class="category-tab"
+                        type="button"
+                        data-category="Jajanan"
+                        aria-pressed="false"
+                    >
+                        Jajanan
+                    </button>
+
+                    <button
+                        class="category-tab"
+                        type="button"
+                        data-category="Minuman"
+                        aria-pressed="false"
+                    >
+                        Minuman
+                    </button>
+
+                </div>
+
+
+                <!-- STATUS KATALOG -->
+                <p
+                    class="browse-status"
+                    id="culinary-status"
+                    aria-live="polite"
+                >
+                    Memuat kuliner dari database...
+                </p>
+
+
+                <!-- GRID KULINER -->
+                <div
+                    class="catalog-grid"
+                    id="culinary-grid"
+                ></div>
+
+
+                <!-- PAGINATION -->
+                <div
+                    class="pagination"
+                    id="culinary-pagination"
+                ></div>
+
+
+                <!-- EMPTY STATE -->
+                <p
+                    class="empty-state"
+                    id="culinary-empty"
+                    hidden
+                >
+                    Tidak ditemukan kuliner yang sesuai dengan filter.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- MODAL BOOKING KELAS KULINER -->
+    <div
+        class="booking-modal-backdrop"
+        id="booking-modal-backdrop"
+        hidden
+    >
+
+        <div
+            class="booking-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="booking-modal-title"
+        >
+
+            <!-- HEADER MODAL -->
+            <div class="booking-modal-header">
+
+                <div class="booking-modal-heading">
+
+                    <span class="booking-modal-eyebrow">
+                        Form Booking Kelas Kuliner
+                    </span>
+
+                    <h2
+                        class="booking-modal-title"
+                        id="booking-modal-title"
+                    >
+                        Booking Kuliner
+                    </h2>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="booking-close-btn"
+                    id="booking-close-btn"
+                    aria-label="Tutup form booking"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+
+            <!-- FORM BOOKING -->
+            <form id="booking-form">
+
+                <!-- NAMA DAN NOMOR TELEPON -->
+                <div class="booking-form-row-2">
+
+                    <div class="booking-form-group">
+                        <label for="booking-user-name">
+                            Nama Pemesan
+                        </label>
+
+                        <input
+                            type="text"
+                            id="booking-user-name"
+                            required
+                            placeholder="Nama lengkap Anda"
+                        >
+                    </div>
+
+                    <div class="booking-form-group">
+                        <label for="booking-phone">
+                            No. WhatsApp / HP
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="booking-phone"
+                            required
+                            placeholder="08xxxxxxxxxx"
+                        >
+                    </div>
+
+                </div>
+
+
+                <!-- MENU KULINER -->
+                <div class="booking-form-group">
+                    <label for="booking-food-name">
+                        Menu / Kuliner
+                    </label>
+
+                    <input
+                        type="text"
+                        id="booking-food-name"
+                        readonly
+                    >
+                </div>
+
+
+                <!-- PROVINSI DAN DAERAH -->
+                <div class="booking-form-row-2">
+
+                    <div class="booking-form-group">
+                        <label for="booking-province-field">
+                            Provinsi
+                        </label>
+
+                        <input
+                            type="text"
+                            id="booking-province-field"
+                            readonly
+                        >
+                    </div>
+
+                    <div class="booking-form-group">
+                        <label for="booking-district-field">
+                            Daerah (Kota/Kabupaten)
+                        </label>
+
+                        <input
+                            type="text"
+                            id="booking-district-field"
+                            readonly
+                        >
+                    </div>
+
+                </div>
+
+
+                <!-- PILIH CHEF -->
+                <div class="booking-form-group">
+                    <label for="booking-chef">
+                        Pilih Chef
+                    </label>
+
+                    <select id="booking-chef"></select>
+                </div>
+
+
+                <!-- LOKASI KELAS -->
+                <div class="booking-form-group">
+                    <label for="booking-location-mode">
+                        Lokasi Kelas
+                    </label>
+
+                    <select id="booking-location-mode">
+
+                        <option value="user_to_chef" data-extra="0">
+                            User ke Rumah Chef (Tarif Dasar)
+                        </option>
+
+                        <option value="chef_to_user" data-extra="75000">
+                            Chef ke Rumah User (+Rp75.000/pertemuan)
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <!-- PAKET PERTEMUAN -->
+                <div class="booking-form-group">
+                    <label for="booking-package">
+                        Paket Pertemuan
+                    </label>
+
+                    <select id="booking-package" required>
+                        <option value="">
+                            Pilih paket pertemuan
+                        </option>
+                    </select>
+                </div>
+
+
+                <!-- JADWAL PERTEMUAN -->
+                <div class="booking-form-group">
+                    <label>
+                        Jadwal Setiap Pertemuan
+                    </label>
+
+                    <div id="booking-schedules-container">
+                        <p class="booking-schedule-placeholder">
+                            Pilih paket pertemuan untuk menentukan jadwal.
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- ALAMAT DAN CATATAN -->
+                <div class="booking-form-group">
+                    <label for="booking-notes">
+                        Alamat / Catatan Tambahan
+                    </label>
+
+                    <textarea
+                        id="booking-notes"
+                        rows="3"
+                        placeholder="Tulis alamat rumah bila pilih Chef ke Rumah User, atau catatan jadwal..."
+                    ></textarea>
+                </div>
+
+
+                <!-- RINGKASAN PEMBAYARAN -->
+                <div class="booking-summary-box">
+
+                    <div class="booking-summary-row">
+                        <span>Area layanan</span>
+                        <span id="booking-region-label">-</span>
+                    </div>
+
+                    <div class="booking-summary-row">
+                        <span>Lokasi kelas</span>
+                        <span id="booking-mode-label">
+                            User ke Rumah Chef
+                        </span>
+                    </div>
+
+                    <div class="booking-summary-row">
+                        <span>Biaya lokasi</span>
+                        <span id="booking-extra-label">Rp0</span>
+                    </div>
+
+                    <div class="booking-summary-row">
+                        <span>Estimasi total</span>
+                        <span id="booking-total-label">Rp250.000</span>
+                    </div>
+
+                </div>
+
+
+                <!-- TOMBOL AKSI -->
+                <div class="booking-modal-actions">
+
+                    <button
+                        type="button"
+                        class="booking-btn-secondary"
+                        id="booking-cancel-btn"
+                    >
+                        Batal
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="booking-btn-primary"
+                        id="booking-submit-btn"
+                    >
+                        Konfirmasi &amp; Bayar
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!-- FEEDBACK BOOKING -->
+            <div
+                class="booking-feedback"
+                id="booking-feedback"
+                hidden
+            ></div>
+
+        </div>
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-inner">
+
+            <a class="footer-brand" href="beranda.html">
+                Javanese Bites
+            </a>
+
+            <a href="admin-login.html">
+                Masuk admin
+            </a>
+
+            <span>© 2026 Javanese Bites</span>
+
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="Java-Script/api.js"></script>
+    <script src="Java-Script/site-nav.js"></script>
+    <script src="Java-Script/browse-pages.js"></script>
+    <script src="Java-Script/title-reveal.js"></script>
+
+</body>
+</html>

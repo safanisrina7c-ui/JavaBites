@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Akun Pengguna — Javanese Bites</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+
+<body class="jb-body">
+
+    <main class="jb-page">
+
+        <!-- HEADER -->
+        <header class="jb-header">
+
+            <a href="index.html" class="jb-brand">
+                <img
+                    src="http://127.0.0.1:8000/Logo/logo%20javanese%20bites.jpg"
+                    alt="Logo Javanese Bites"
+                    class="jb-logo"
+                >
+
+                <div class="jb-brand-text">
+                    <h1>Javanese Bites</h1>
+                    <span>AKUN PENGGUNA</span>
+                </div>
+            </a>
+
+            <a href="javascript:history.back()" class="jb-back-link">
+                <span>←</span>
+                Kembali
+            </a>
+
+        </header>
+
+        <!-- HERO -->
+        <section class="jb-hero">
+
+            <div class="jb-hero-content">
+                <span class="jb-hero-label">JAVANESE BITES ACCOUNT</span>
+
+                <h2>Selamat Datang!</h2>
+
+                <p>
+                    Kelola informasi akun dan pantau perjalanan kelas
+                    memasak Anda dalam satu tempat.
+                </p>
+            </div>
+
+            <div class="jb-hero-decoration">
+                <span>✦</span>
+                <span>❖</span>
+                <span>✦</span>
+            </div>
+
+        </section>
+
+        <!-- ALERT -->
+        <div id="alertBox" class="hidden"></div>
+
+        <!-- MAIN CONTENT -->
+        <section class="jb-grid">
+
+            <!-- PROFILE CARD -->
+            <div class="jb-card jb-profile-card">
+
+                <div class="jb-section-heading">
+
+                    <div class="jb-heading-icon">
+                        ♙
+                    </div>
+
+                    <div>
+                        <span class="jb-kicker">AKUN PENGGUNA</span>
+                        <h2 class="jb-section-title">Profil Saya</h2>
+                    </div>
+
+                </div>
+
+                <!-- PROFILE FORM -->
+                <form id="profileForm" class="jb-form">
+
+                    <div class="jb-form-group">
+                        <label for="username" class="jb-label">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            class="jb-input"
+                            placeholder="Masukkan username"
+                            required
+                        >
+                    </div>
+
+                    <div class="jb-form-group">
+                        <label for="email" class="jb-label">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="jb-input"
+                            placeholder="Masukkan email"
+                            required
+                        >
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="jb-password-section">
+
+                        <div class="jb-password-heading">
+                            <h3>Keamanan Akun</h3>
+                            <p>
+                                Kosongkan bagian password jika tidak
+                                ingin melakukan perubahan.
+                            </p>
+                        </div>
+
+                        <div class="jb-form-group">
+                            <label for="password" class="jb-label">
+                                Password Baru
+                            </label>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                class="jb-input"
+                                placeholder="Masukkan password baru"
+                            >
+                        </div>
+
+                        <div class="jb-form-group">
+                            <label for="password_confirmation" class="jb-label">
+                                Konfirmasi Password
+                            </label>
+
+                            <input
+                                type="password"
+                                id="password_confirmation"
+                                name="password_confirmation"
+                                class="jb-input"
+                                placeholder="Ulangi password baru"
+                            >
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="jb-btn-primary">
+                        <span>Simpan Perubahan</span>
+                        <span class="jb-btn-arrow">→</span>
+                    </button>
+
+                </form>
+
+                <!-- LOGOUT -->
+                <div class="jb-logout-section">
+
+                    <div class="jb-logout-info">
+                        <h3>Keluar dari Akun</h3>
+                        <p>
+                            Akhiri sesi akun Anda pada perangkat ini.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="logoutBtn"
+                        class="jb-btn-logout"
+                    >
+                        <span>↪</span>
+                        Keluar dari akun
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- TRANSACTION CARD -->
+            <div class="jb-card jb-history-card">
+
+                <div class="jb-history-header">
+
+                    <div class="jb-section-heading">
+
+                        <div class="jb-heading-icon">
+                            ▤
+                        </div>
+
+                        <div>
+                            <span class="jb-kicker">RIWAYAT TRANSAKSI</span>
+                            <h2 class="jb-section-title">Kelas Memasak</h2>
+                        </div>
+
+                    </div>
+
+                    <span class="jb-history-label">
+                        Riwayat Pesanan
+                    </span>
+
+                </div>
+
+                <p class="jb-history-description">
+                    Berikut merupakan daftar transaksi kelas memasak
+                    yang pernah Anda lakukan.
+                </p>
+
+                <!-- TRANSACTION LIST -->
+                <div id="transactionList" class="jb-trx-list">
+
+                    <!-- Contoh tampilan awal -->
+                    <article class="jb-trx-item">
+
+                        <div class="jb-trx-info">
+
+                            <p class="jb-trx-meta">
+                                #TRX-101 • 10 Desember 2026
+                            </p>
+
+                            <h3 class="jb-trx-title">
+                                Kelas Memasak Gudeg Jogja Autentik
+                            </h3>
+
+                            <p class="jb-trx-amount">
+                                Rp 185.000
+                            </p>
+
+                        </div>
+
+                        <span class="jb-badge jb-badge-paid">
+                            Lunas
+                        </span>
+
+                    </article>
+
+                    <article class="jb-trx-item">
+
+                        <div class="jb-trx-info">
+
+                            <p class="jb-trx-meta">
+                                #TRX-102 • 05 Desember 2026
+                            </p>
+
+                            <h3 class="jb-trx-title">
+                                Kelas Dasar Racik Bumbu &amp; Sambal Jawa
+                            </h3>
+
+                            <p class="jb-trx-amount">
+                                Rp 120.000
+                            </p>
+
+                        </div>
+
+                        <span class="jb-badge jb-badge-pending">
+                            Menunggu Pembayaran
+                        </span>
+
+                    </article>
+
+                </div>
+
+                <!-- HISTORY FOOTER -->
+                <div class="jb-history-footer">
+
+                    <div class="jb-footer-symbol">
+                        ✦
+                    </div>
+
+                    <div>
+                        <strong>Javanese Bites</strong>
+                        <p>
+                            Mengenal dan melestarikan cita rasa kuliner Jawa.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="jb-footer">
+            <span>© 2026 Javanese Bites</span>
+            <span>Melestarikan Warisan Kuliner Nusantara</span>
+        </footer>
+
+    </main>
+
+    <script src="Java-Script/profile.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#104E5A">
+    <meta name="description" content="Daftar kuliner Jawa favorit pilihan Anda.">
+    <title>Favorit Saya — Javanese Bites</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/index.css">
+    <link rel="stylesheet" href="CSS/pages.css">
+    <link rel="stylesheet" href="CSS/motion.css">
+</head>
+<body data-page="favorites">
+    <header class="topbar">
+        <nav class="container nav" aria-label="Navigasi utama">
+            <a class="brand" href="beranda.html" aria-label="Javanese Bites, beranda"><span class="brand-name">Javanese <span>Bites</span></span></a>
+            <div class="nav-links" id="nav-links">
+                <a href="beranda.html">Beranda</a>
+                <a href="jelajahi.html">Jelajahi Daerah</a>
+                <a href="kuliner.html">Kuliner Populer</a>
+                <a href="restoran.html">Restoran &amp; UMKM</a>
+                <a href="chef.html">Chef</a>
+                <a href="tentang.html">Tentang Kami</a>
+            </div>
+            <div class="nav-tools">
+                <a class="nav-action" id="profile-trigger" href="login.html" aria-label="Masuk sebagai pengguna"><span id="profile-label">Masuk</span></a>
+                <button class="menu-toggle" type="button" aria-label="Buka menu lainnya" aria-controls="utility-menu" aria-expanded="false">☰</button>
+                <div class="utility-menu" id="utility-menu" hidden>
+                    <a href="favorit.html" aria-current="page">Favorit Saya</a>
+                    <a href="bantuan.html">Kontak Bantuan</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main class="page-main">
+        <section class="page-heading">
+            <div class="container">
+                <span class="eyebrow">Koleksi Pribadi</span>
+                <h1>Kuliner Favorit Anda</h1>
+                <p>Daftar kuliner khas Jawa yang telah Anda simpan untuk dibaca kembali atau dicoba resepnya.</p>
+            </div>
+        </section>
+        
+        <section class="page-content">
+            <div class="container">
+                <div class="catalog-grid" id="favorite-grid"></div>
+                <p class="empty-state" id="empty-state" hidden>Belum ada kuliner yang ditambahkan ke daftar favorit.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <a class="footer-brand" href="beranda.html">Javanese Bites</a>
+            <a href="admin-login.html">Masuk admin</a>
+            <span>© 2026 Javanese Bites</span>
+        </div>
+    </footer>
+
+    <script src="Java-Script/api.js"></script>
+    <script src="Java-Script/site-nav.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const favGrid = document.getElementById('favorite-grid');
+            const emptyState = document.getElementById('empty-state');
+            
+            if (!favGrid) return;
+
+            try {
+                const response = await JavaneseBitesApi.getFavorits();
+                const favorites = response.data || [];
+
+                if (favorites.length === 0) {
+                    favGrid.innerHTML = '';
+                    if (emptyState) emptyState.hidden = false;
+                    return;
+                }
+
+                if (emptyState) emptyState.hidden = true;
+
+                // Ambil detail lengkap masing-masing kuliner lewat getKuliner(id) agar formatnya persis sama dengan halaman katalog
+                const detailedFoods = await Promise.all(favorites.map(async (item) => {
+                    const base = item.kuliner || item.food || item.data || item;
+                    const id = item.kuliner_id || item.id_kuliner || base.id_kuliner || base.id || item.id;
+                    
+                    try {
+                        const detailRes = await JavaneseBitesApi.getKuliner(id);
+                        return detailRes.data || detailRes || base;
+                    } catch {
+                        return base;
+                    }
+                }));
+
+                favGrid.innerHTML = detailedFoods.map(food => {
+                    const foodId = food.id_kuliner || food.id;
+                    const foodName = food.name || food.nama || food.nama_kuliner || food.title || 'Kuliner Jawa';
+                    
+                    let rawImage = food.image_url || food.foto || food.gambar || food.photo || '';
+                    let foodImage = 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=85';
+                    
+                    if (rawImage) {
+                        if (rawImage.startsWith('http://') || rawImage.startsWith('https://')) {
+                            foodImage = rawImage;
+                        } else {
+                            foodImage = `http://127.0.0.1:8000/${rawImage.startsWith('/') ? rawImage.slice(1) : rawImage}`;
+                        }
+                    }
+
+                    const foodCategory = food.category || food.kategori || 'Kuliner';
+                    const foodDistrict = food.location?.district || food.daerah || food.kota || '';
+                    const foodDesc = food.description || food.deskripsi || 'Deskripsi kuliner belum tersedia.';
+
+                    return `
+                        <article class="food-card culinary-card" data-id="${foodId}">
+                            <div class="food-image">
+                                <img src="${foodImage}" alt="${foodName}" loading="lazy">
+                                <span class="food-label">${foodCategory}</span>
+                                <button class="like-btn active" type="button" aria-label="Hapus dari favorit" data-id="${foodId}">❤️</button>
+                            </div>
+                            <div class="food-details">
+                                <div class="food-meta">${foodDistrict ? '📍 ' + foodDistrict : 'Kuliner khas Jawa'}</div>
+                                <h3>${foodName}</h3>
+                                <p class="history-copy">${foodDesc}</p>
+                                <a class="recipe-link" href="cerita.html?hidangan=${foodId}">Baca sejarah kuliner →</a>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+            } catch (error) {
+                console.error("Gagal memuat daftar favorit:", error);
+                if (emptyState) {
+                    emptyState.hidden = false;
+                    emptyState.textContent = "Silakan masuk (login) terlebih dahulu sebagai pengguna untuk melihat daftar favorit Anda.";
+                }
+            }
+
+            document.addEventListener('click', async function(e) {
+                const likeBtn = e.target.closest('.like-btn');
+                if (!likeBtn) return;
+
+                const foodId = likeBtn.dataset.id;
+                try {
+                    await JavaneseBitesApi.removeFavorit(foodId);
+                    location.reload();
+                } catch (error) {
+                    console.error("Gagal menghapus favorit:", error);
+                    alert("Gagal menghapus dari favorit.");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

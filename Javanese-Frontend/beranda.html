@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#104E5A">
+    <meta name="description" content="Jelajahi kelezatan kuliner Jawa, daerah, resep, dan cerita autentik.">
+
+    <title>Beranda — Javanese Bites</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS TAMBAHAN YANG SUDAH ADA -->
+    <link rel="stylesheet" href="CSS/pages.css">
+    <link rel="stylesheet" href="CSS/food-slider.css">
+    <link rel="stylesheet" href="CSS/motion.css">
+    <link rel="stylesheet" href="CSS/index.css">
+</head>
+
+<body>
+
+    <!-- HEADER DAN NAVIGASI -->
+    <header class="topbar">
+        <nav class="container nav" aria-label="Navigasi utama">
+
+            <!-- LOGO DAN NAMA WEBSITE -->
+            <a class="brand" href="beranda.html" aria-label="Javanese Bites, beranda">
+
+                <img
+                    class="brand-mark"
+                    src="http://127.0.0.1:8000/Logo/logo%20javanese%20bites.jpg"
+                    alt="Logo Javanese Bites"
+                >
+
+                <span class="brand-name">
+                    Javanese <span>Bites</span>
+                </span>
+
+            </a>
+
+            <!-- NAVIGASI UTAMA -->
+            <div class="nav-links" id="nav-links">
+
+                <a href="beranda.html" aria-current="page">Beranda</a>
+                <a href="jelajahi.html">Jelajahi Daerah</a>
+                <a href="kuliner.html">Kuliner Populer</a>
+                <a href="restoran.html">Restoran &amp; UMKM</a>
+                <a href="chef.html">Chef</a>
+                <a href="tentang.html">Tentang Kami</a>
+
+            </div>
+
+            <!-- TOMBOL AKSI DAN MENU LAINNYA -->
+            <div class="nav-tools">
+
+                <a
+                    class="nav-action nav-login"
+                    id="profile-trigger"
+                    href="login.html"
+                    aria-label="Masuk sebagai pengguna"
+                >
+                    <span id="profile-label">Masuk</span>
+                </a>
+
+                <!-- MENU TIGA TITIK -->
+                <button
+                    class="menu-toggle"
+                    type="button"
+                    aria-label="Buka menu lainnya"
+                    aria-controls="utility-menu"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+                <div class="utility-menu" id="utility-menu" hidden>
+
+                    <a href="favorit.html">Favorit Saya</a>
+                    <a href="bantuan.html">Kontak Bantuan</a>
+
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- KONTEN UTAMA -->
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="home-hero">
+
+            <img
+                class="hero-bg-image"
+                src="http://127.0.0.1:8000/gambar%20latar%20belakang/latar%20belakang.jpg"
+                alt="Latar Belakang Kuliner Khas Jawa"
+            >
+
+            <div class="container home-hero-content">
+
+                <span class="eyebrow">
+                    Rasa, Cerita, dan Budaya Jawa
+                </span>
+
+                <h1>
+                    Jelajahi Kelezatan<br>
+                    <em>Kuliner Jawa</em>
+                </h1>
+
+                <p>
+                    Temukan hidangan, resep, dan kisah autentik
+                    dari kota ke kota di Pulau Jawa.
+                </p>
+
+                <form class="home-search" id="home-search-form" role="search">
+
+                    <label class="sr-only" for="home-search-input">
+                        Cari kuliner, resep, atau daerah
+                    </label>
+
+                    <input
+                        id="home-search-input"
+                        type="search"
+                        placeholder="Cari kuliner, resep, atau daerah..."
+                        autocomplete="off"
+                    >
+
+                    <button class="button button-primary" type="submit">
+                        Cari <span aria-hidden="true">⌕</span>
+                    </button>
+
+                </form>
+
+            </div>
+        </section>
+
+
+        <!-- JELAJAH DAERAH -->
+        <section class="page-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">Pilihan tempat</span>
+                        <h2>Jelajah dari Kota ke Kota</h2>
+                    </div>
+
+                    <a class="text-link" href="jelajahi.html">
+                        Semua daerah <span aria-hidden="true">→</span>
+                    </a>
+
+                </div>
+
+                <div
+                    class="floating-chips"
+                    id="home-region-chips"
+                    aria-live="polite"
+                >
+                    <span class="loading-note">
+                        Memuat daerah dari database...
+                    </span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- KULINER POPULER -->
+        <section
+            class="page-section page-section-ivory"
+            id="kuliner-populer"
+        >
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">
+                            Rekomendasi pilihan
+                        </span>
+
+                        <h2>Kenalan dengan yang Legendaris</h2>
+                    </div>
+
+                    <a class="text-link" href="kuliner.html">
+                        Jelajahi kuliner
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                </div>
+
+                <!-- KARTU KULINER DARI DATABASE -->
+                <div class="food-slider-wrapper">
+
+                    <div
+                        class="food-grid"
+                        id="home-food-grid"
+                    >
+                        <p class="loading-note">
+                            Memuat kuliner dari database...
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- AJAKAN MENJELAJAH -->
+        <section class="home-invitation">
+
+            <div class="container invitation-card">
+
+                <div>
+
+                    <span class="eyebrow">
+                        Warisan rasa tanah Jawa
+                    </span>
+
+                    <h2>Setiap daerah punya cerita.</h2>
+
+                    <p>
+                        Kenali keberagaman budaya, bahan lokal,
+                        dan tradisi yang menghidupkan setiap hidangan.
+                    </p>
+
+                </div>
+
+                <a class="button button-primary" href="jelajahi.html">
+                    Jelajahi Sekarang
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- RESTORAN DAN UMKM -->
+        <section class="page-section home-restaurant-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            Temukan cita rasa di sekitarmu
+                        </span>
+
+                        <h2>Restoran &amp; UMKM Pilihan</h2>
+
+                    </div>
+
+                    <a class="text-link" href="restoran.html">
+                        Lihat semua tempat
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                </div>
+
+
+                <!-- KARTU RESTORAN DAN UMKM -->
+                <div class="static-place-grid home-place-grid">
+
+                    <!-- AMANISH RESTO -->
+                    <article class="static-place-card">
+
+                        <span class="place-category">Restoran</span>
+
+                        <h3>AmanisH Resto</h3>
+
+                        <p class="place-rating">
+                            ⭐ <span>4.5</span> (Google Maps)
+                        </p>
+
+                        <p class="place-region">
+                            📍 Kabupaten Sumenep
+                        </p>
+
+                        <p class="place-address">
+                            Jl. KH. Wahid Hasyim No.51, Bangselok,
+                            Kecamatan Kota, Kabupaten Sumenep, Jawa Timur
+                        </p>
+
+                        <div class="place-actions">
+
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+KH.+Wahid+Hasyim+No.51+Bangselok+Sumenep+Jawa+Timur"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="place-button"
+                            >
+                                Lihat Lokasi ↗
+                            </a>
+
+                            <a
+                                href="https://www.google.com/maps/dir/?api=1&amp;destination=Jl.+KH.+Wahid+Hasyim+No.51+Bangselok+Sumenep+Jawa+Timur"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="place-button"
+                            >
+                                Petunjuk Arah ↗
+                            </a>
+
+                        </div>
+                    </article>
+
+
+                    <!-- ASIH JAYA RESTAURANT -->
+                    <article class="static-place-card">
+
+                        <span class="place-category">Restoran</span>
+
+                        <h3>Asih Jaya Restaurant Soto Lamongan</h3>
+
+                        <p class="place-rating">
+                            ⭐ <span>4.5</span> (Google Maps)
+                        </p>
+
+                        <p class="place-region">
+                            📍 Kabupaten Lamongan
+                        </p>
+
+                        <p class="place-address">
+                            Jl. Panglima Sudirman No.84, Banjarmendalan,
+                            Kecamatan Lamongan, Kabupaten Lamongan,
+                            Jawa Timur 62212
+                        </p>
+
+                        <div class="place-actions">
+
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Panglima+Sudirman+No.84+Banjarmendalan+Lamongan+Jawa+Timur"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="place-button"
+                            >
+                                Lihat Lokasi ↗
+                            </a>
+
+                            <a
+                                href="https://www.google.com/maps/dir/?api=1&amp;destination=Jl.+Panglima+Sudirman+No.84+Banjarmendalan+Lamongan+Jawa+Timur"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="place-button"
+                            >
+                                Petunjuk Arah ↗
+                            </a>
+
+                        </div>
+                    </article>
+
+
+                    <!-- BEBEK SONGKEM -->
+                    <article class="static-place-card">
+
+                        <span class="place-category">Restoran</span>
+
+                        <h3>Bebek Songkem Pak Salim</h3>
+
+                        <p class="place-rating">
+                            ⭐ <span>4.5</span> (Google Maps)
+                        </p>
+
+                        <p class="place-region">
+                            📍 Kabupaten Sampang
+                        </p>
+
+                        <p class="place-address">
+                            Jl. H. Agus Salim No.34, Banyunyar,
+                            Kabupaten Sampang, Jawa Timur
+                        </p>
+
+                        <div class="place-actions">
+
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+H.+Agus+Salim+No.34+Banyunyar+Sampang+Jawa+Timur"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="place-button"
+                            >
+                                Lihat Lokasi ↗
+                            </a>
+
+                            <a
+                                href="https://www.google.com/maps/dir/?api=1&amp;destination=Jl.+H.+Agus+Salim+No.34+Banyunyar+Sampang+Jawa+Timur"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="place-button"
+                            >
+                                Petunjuk Arah ↗
+                            </a>
+
+                        </div>
+                    </article>
+
+
+                    <!-- DEPOT NIKMAT -->
+                    <article class="static-place-card">
+
+                        <span class="place-category">Restoran</span>
+
+                        <h3>Depot Nikmat</h3>
+
+                        <p class="place-rating">
+                            ⭐ <span>4.5</span> (Google Maps)
+                        </p>
+
+                        <p class="place-region">
+                            📍 Kabupaten Jombang
+                        </p>
+
+                        <p class="place-address">
+                            Jl. Cempaka No.17, Weru, Mojongapit,
+                            Kecamatan Jombang, Kabupaten Jombang,
+                            Jawa Timur 61413
+                        </p>
+
+                        <div class="place-actions">
+
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&amp;query=Depot+Nikmat+Jl.+Cempaka+No.17+Weru+Mojongapit+Jombang+Jawa+Timur"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="place-button"
+                            >
+                                Lihat Lokasi ↗
+                            </a>
+
+                            <a
+                                href="https://www.google.com/maps/dir/?api=1&amp;destination=Depot+Nikmat+Jl.+Cempaka+No.17+Weru+Mojongapit+Jombang+Jawa+Timur"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="place-button"
+                            >
+                                Petunjuk Arah ↗
+                            </a>
+
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="container footer-inner">
+
+            <a class="footer-brand" href="beranda.html">
+                Javanese Bites
+            </a>
+
+            <span>© 2026 Javanese Bites</span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT UTAMA -->
+    <script src="Java-Script/api.js"></script>
+    <script src="Java-Script/site-nav.js"></script>
+    <script src="Java-Script/home.js"></script>
+    <script src="Java-Script/food-slider.js"></script>
+    <script src="Java-Script/title-reveal.js"></script>
+
+</body>
+</html>

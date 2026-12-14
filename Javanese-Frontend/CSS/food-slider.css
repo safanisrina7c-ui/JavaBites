@@ -1,0 +1,74 @@
+#home-food-grid.food-grid {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+}
+
+/* Jalur animasi */
+.food-slider-track {
+    display: flex;
+    width: max-content;
+    animation: food-slide-left 36s linear infinite;
+    will-change: transform;
+}
+
+/* Setiap kelompok berisi daftar kartu */
+.food-slider-group {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 38px;
+    padding-right: 38px;
+}
+
+/* Ukuran kartu desktop */
+.food-slider-group .food-card {
+    flex: 0 0 clamp(280px, calc((100vw - 180px) / 4), 380px);
+    width: clamp(280px, calc((100vw - 180px) / 4), 380px);
+    min-width: 0;
+}
+
+/* Gerakan terus-menerus dari kanan ke kiri */
+@keyframes food-slide-left {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+    .food-slider-group {
+        gap: 24px;
+        padding-right: 24px;
+    }
+
+    .food-slider-group .food-card {
+        flex-basis: 42vw;
+        width: 42vw;
+    }
+}
+
+/* HP */
+@media (max-width: 600px) {
+    .food-slider-group {
+        gap: 16px;
+        padding-right: 16px;
+    }
+
+    .food-slider-group .food-card {
+        flex-basis: 82vw;
+        width: 82vw;
+    }
+}
+
+/* Pengaturan untuk pengguna yang memilih gerakan minimal */
+@media (prefers-reduced-motion: reduce) {
+    .food-slider-track {
+        animation: none;
+    }
+}

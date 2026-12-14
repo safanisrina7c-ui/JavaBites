@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#EAF5FA">
+    <title>Lupa Kata Sandi — Javanese Bites</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/auth.css">
+    <style>
+        .auth-brand .brand-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit;
+            display: block;
+        }
+
+        .auth-success {
+            margin: 0 0 14px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.875rem;
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+    </style>
+</head>
+<body class="admin-login-page">
+    <main class="auth-container">
+        <a class="auth-brand" href="beranda.html">
+            <span class="brand-mark">
+                <img
+                    src="http://127.0.0.1:8000/Logo/logo%20javanese%20bites.jpg"
+                    alt="Logo Javanese Bites"
+                >
+            </span>
+            <span>Javanese Bites<small>Admin workspace</small></span>
+        </a>
+        <section class="auth-panel">
+            <span class="auth-eyebrow">Pemulihan Akun</span>
+            <h2>Lupa kata sandi</h2>
+            <p class="auth-description">Masukkan email atau username akunmu untuk menerima petunjuk reset kata sandi.</p>
+            <p class="auth-error" id="forgot-error" role="alert" hidden></p>
+            <p class="auth-success" id="forgot-success" role="status" hidden></p>
+            <form class="auth-form" id="forgot-password-form">
+                <div class="auth-field">
+                    <label for="identifier">Username atau Email</label>
+                    <input id="identifier" name="identifier" type="text" autocomplete="username" required>
+                </div>
+                <button class="auth-submit" type="submit">Kirim petunjuk reset <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="auth-foot">Sudah ingat kata sandi? <a href="admin-login.html" id="back-to-admin-login">Kembali ke masuk admin</a></p>
+            <p class="auth-foot">Pengguna biasa? <a href="login.html">Masuk sebagai pengguna</a></p>
+            <a class="home-link" href="beranda.html">← Kembali ke beranda</a>
+        </section>
+    </main>
+    <script src="Java-Script/api.js"></script>
+    <script>
+        (() => {
+            const backAdminLink = document.getElementById("back-to-admin-login");
+            if (backAdminLink) {
+                backAdminLink.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    window.location.assign("admin-login.html");
+                }, true);
+            }
+
+            const form = document.getElementById("forgot-password-form");
+            const input = document.getElementById("identifier");
+            const errorEl = document.getElementById("forgot-error");
+            const successEl = document.getElementById("forgot-success");
+
+            if (!form || !input) return;
+
+            function setMessage(type, text) {
+                if (errorEl) {
+                    errorEl.hidden = type !== "error" || !text;
+                    errorEl.textContent = type === "error" ? text : "";
+                }
+                if (successEl) {
+                    successEl.hidden = type !== "success" || !text;
+                    successEl.textContent = type === "success" ? text : "";
+                }
+            }
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                setMessage("", "");
+
+                const value = input.value.trim();
+                if (!value) {
+                    setMessage("error", "Username atau email wajib diisi.");
+                    return;
+                }
+
+                const submitBtn = form.querySelector('button[type="submit"]');
+                if (submitBtn) submitBtn.disabled = true;
+
+                try {
+                    const apiClient = window.JavaneseBitesApi || window.API;
+                    if (typeof apiClient?.request === "function") {
+                        const usesLiveServer =
+                            ["5500", "5501"].includes(window.location.port) ||
+                            window.location.protocol === "file:";
+                        const origin = usesLiveServer
+                            ? `${window.location.protocol === "file:" ? "http:" : window.location.protocol}//${window.location.hostname || "127.0.0.1"}:8000`
+                            : window.location.origin;
+
+                        await apiClient.request(`${origin}/api/forgot-password`, {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ identifier: value })
+                        });
+                    }
+                    setMessage("success", "Permintaan reset kata sandi telah diproses. Silakan cek kotak masuk atau hubungi admin sistem.");
+                } catch {
+                    setMessage("error", "Terjadi kesalahan saat memproses permintaan. Silakan coba lagi nanti.");
+                } finally {
+                    if (submitBtn) submitBtn.disabled = false;
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

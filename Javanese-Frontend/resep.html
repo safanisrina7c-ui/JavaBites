@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102F43">
+    <meta name="description" content="Pelajari sejarah, bahan, cara membuat, dan ulasan kuliner khas Jawa di Javanese Bites.">
+
+    <title>Detail Resep — Javanese Bites</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tetap menggunakan folder CSS yang ada -->
+    <link rel="stylesheet" href="CSS/resep.css">
+    <link rel="stylesheet" href="CSS/motion.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <nav class="container nav" aria-label="Navigasi utama">
+            <a class="brand" href="beranda.html" aria-label="Javanese Bites, beranda">
+                <img
+                    class="brand-mark"
+                    src="http://127.0.0.1:8000/Logo/logo%20javanese%20bites.jpg"
+                    alt="Logo Javanese Bites"
+                >
+                <span class="brand-name">Javanese <span>Bites</span></span>
+            </a>
+
+            <div class="nav-links" id="nav-links">
+                <a href="beranda.html">Beranda</a>
+                <a href="jelajahi.html">Jelajahi Daerah</a>
+                <a href="kuliner.html">Kuliner Populer</a>
+                <a href="restoran.html">Restoran &amp; UMKM</a>
+                <a href="chef.html">Chef</a>
+                <a href="tentang.html">Tentang Kami</a>
+            </div>
+
+            <div class="nav-tools">
+                <a
+                    class="nav-action nav-login"
+                    id="profile-trigger"
+                    href="login.html"
+                    aria-label="Masuk sebagai pengguna"
+                >
+                    <span id="profile-label">Masuk</span>
+                </a>
+
+                <button
+                    class="menu-toggle"
+                    type="button"
+                    aria-label="Buka menu lainnya"
+                    aria-controls="utility-menu"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+                <div class="utility-menu" id="utility-menu" hidden>
+                    <a href="favorit.html">Favorit Saya</a>
+                    <a href="bantuan.html">Kontak Bantuan</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="container page-main">
+        <article id="recipe-content" class="recipe-article">
+
+            <div class="recipe-top-bar">
+                <a class="back-link" id="recipe-back-link" href="cerita.html">
+                    ← Kembali ke cerita
+                </a>
+            </div>
+
+            <!-- JUDUL & LOKASI -->
+            <header class="recipe-header">
+                <span class="eyebrow">Resep Rumahan</span>
+                <h1 id="recipe-title">Memuat Resep...</h1>
+                <p class="location" id="recipe-location"></p>
+                <p class="recipe-summary" id="recipe-summary" hidden></p>
+            </header>
+            
+            <section class="recipe-showcase" id="recipe-showcase" aria-label="Foto dan sejarah kuliner">
+                <!-- FOTO RESEP -->
+                <button
+                    type="button"
+                    class="recipe-photo-card"
+                    id="recipe-photo-toggle"
+                    aria-label="Tukar posisi foto dan sejarah"
+                    aria-pressed="false"
+                >
+                    <img
+                        class="recipe-image"
+                        id="recipe-image"
+                        alt="Foto hidangan"
+                        loading="lazy"
+                    >
+                    <span class="photo-hint">Tekan foto untuk melihat sejarah</span>
+                </button>
+
+            </section>
+
+            <!-- BAHAN DAN CARA MEMBUAT -->
+            <section class="recipe-columns" aria-label="Bahan dan langkah memasak">
+                <div class="recipe-panel">
+                    <div class="panel-head">
+                        <span class="eyebrow">Persiapan Memasak</span>
+                        <h2>Bahan Utama</h2>
+                    </div>
+                    <ul id="recipe-ingredients" class="ingredient-list"></ul>
+                </div>
+
+                <div class="recipe-panel">
+                    <div class="panel-head">
+                        <span class="eyebrow">Panduan Memasak</span>
+                        <h2>Cara Membuat</h2>
+                    </div>
+                    <ol id="recipe-steps" class="step-list"></ol>
+                </div>
+            </section>
+
+            <!-- ULASAN DAN RATING -->
+            <section class="review-section" id="review-section">
+                <div class="review-heading">
+                    <span class="eyebrow">Pendapat Pengunjung</span>
+                    <h2>Ulasan &amp; Rating</h2>
+                    <p>Bagikan pengalamanmu tentang kuliner ini.</p>
+                </div>
+
+                <div class="review-grid">
+                    <!-- KOLOM KIRI: RINGKASAN + DAFTAR ULASAN -->
+                    <div class="review-feed">
+                        <div class="review-summary" id="review-summary">
+                            <div class="review-average">
+                                <strong id="average-rating">0.0</strong>
+                                <div class="review-stars" id="average-stars">☆☆☆☆☆</div>
+                                <span id="review-count">Belum ada ulasan</span>
+                            </div>
+                        </div>
+
+                        <div class="review-list" id="review-list">
+                            <p class="review-empty">Memuat ulasan...</p>
+                        </div>
+                    </div>
+
+                    <!-- KOLOM KANAN: FORMULIR ULASAN -->
+                    <form class="review-form" id="review-form">
+                        <h3>Tulis Ulasanmu</h3>
+                        <p class="form-sub">Ulasanmu akan membantu pengunjung lainnya.</p>
+
+                        <div class="form-field">
+                            <label for="review-name">Nama</label>
+                            <input
+                                type="text"
+                                id="review-name"
+                                name="nama_pengguna"
+                                maxlength="100"
+                                placeholder="Masukkan namamu"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label>Rating</label>
+                            <div class="rating-input" id="rating-input">
+                                <button type="button" data-rating="1" aria-label="1 bintang">☆</button>
+                                <button type="button" data-rating="2" aria-label="2 bintang">☆</button>
+                                <button type="button" data-rating="3" aria-label="3 bintang">☆</button>
+                                <button type="button" data-rating="4" aria-label="4 bintang">☆</button>
+                                <button type="button" data-rating="5" aria-label="5 bintang">☆</button>
+                            </div>
+                            <input type="hidden" id="review-rating" name="rating" value="">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="review-comment">Komentar</label>
+                            <textarea
+                                id="review-comment"
+                                name="komentar"
+                                rows="4"
+                                maxlength="2000"
+                                placeholder="Ceritakan pendapatmu tentang kuliner ini..."
+                            ></textarea>
+                        </div>
+
+                        <button type="submit" id="review-submit" class="btn-primary">
+                            Kirim Ulasan
+                        </button>
+
+                        <p id="review-message" role="status"></p>
+                    </form>
+                </div>
+            </section>
+
+        </article>
+
+        <!-- JIKA RESEP TIDAK DITEMUKAN -->
+        <section class="not-found" id="not-found" hidden>
+            <h1>Resep belum ditemukan</h1>
+            <p>Silakan pilih hidangan dari beranda Javanese Bites.</p>
+            <a class="back-link" href="kuliner.html">Lihat kuliner populer →</a>
+        </section>
+    </main>
+
+     <!-- ==================== 8. FOOTER ==================== -->
+        <footer>
+            <div class="container footer-inner">
+            <a class="footer-brand" href="beranda.html">Javanese Bites</a>
+            <a href="admin-login.html">Masuk admin</a>
+            <span>© 2026 Javanese Bites</span>
+            </div>
+        </footer>
+
+    <!-- Tetap menggunakan folder Java-Script yang ada -->
+    <script src="Java-Script/api.js"></script>
+    <script src="Java-Script/site-nav.js"></script>
+    <script src="Java-Script/resep-api.js"></script>
+    <script src="Java-Script/resep-interaction.js"></script>
+    <script src="Java-Script/title-reveal.js"></script>
+</body>
+</html>

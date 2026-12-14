@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172B4D">
+    <title>Admin — Javanese Bites</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="admin-backdrop" id="admin-backdrop" hidden></div>
+
+    <div class="admin-shell" id="admin-shell">
+        <aside class="sidebar" id="admin-sidebar" aria-label="Navigasi admin">
+           <div class="sidebar-head">
+                <a class="brand" href="admin.html">
+                    <span class="brand-mark">
+                        <img
+                            src="http://127.0.0.1:8000/Logo/logo%20javanese%20bites.jpg"
+                            alt="Logo Javanese Bites"
+                        >
+                    </span>
+
+                    <span class="brand-name">
+                        Javanese Bites
+                        <span>Admin workspace</span>
+                    </span>
+                </a>
+
+                <button
+                    class="sidebar-toggle"
+                    id="sidebar-toggle"
+                    type="button"
+                    aria-label="Kecilkan atau besarkan sidebar"
+                    aria-expanded="true"
+                    title="Kecilkan / Besarkan sidebar"
+                >
+                    ‹
+                </button>
+            </div>
+            
+            <span class="nav-label">Menu utama</span>
+            <nav class="side-nav" aria-label="Navigasi admin">
+                <a class="side-link" data-section="dashboard" href="admin.html?section=dashboard"><span class="side-icon">01</span><span class="side-label">Dashboard</span></a>
+                <a class="side-link" data-section="kuliners" href="admin.html?section=kuliners"><span class="side-icon">02</span><span class="side-label">Kuliner</span></a>
+                <a class="side-link" data-section="reseps" href="admin.html?section=reseps"><span class="side-icon">03</span><span class="side-label">Resep</span></a>
+                <a class="side-link" data-section="kategoris" href="admin.html?section=kategoris"><span class="side-icon">04</span><span class="side-label">Kategori</span></a>
+                <a class="side-link" data-section="daerahs" href="admin.html?section=daerahs"><span class="side-icon">05</span><span class="side-label">Daerah</span></a>
+                <a class="side-link" data-section="provinsis" href="admin.html?section=provinsis"><span class="side-icon">06</span><span class="side-label">Provinsi</span></a>
+                <a class="side-link" data-section="ulasans" href="admin.html?section=ulasans"><span class="side-icon">07</span><span class="side-label">Ulasan</span></a>
+                <a class="side-link" data-section="chefs" href="admin.html?section=chefs"><span class="side-icon">08</span><span class="side-label">Chef</span></a>
+                <a class="side-link" data-section="users" href="admin.html?section=users"><span class="side-icon">09</span><span class="side-label">Pengguna</span></a>
+                <a class="side-link" data-section="payments" href="admin.html?section=payments"><span class="side-icon">10</span><span class="side-label">Verifikasi Pembayaran</span></a>
+                <a class="side-link" data-section="profile" href="admin.html?section=profile"><span class="side-icon">11</span><span class="side-label">Pengaturan</span></a>
+                <a class="side-link" data-section="support" href="admin.html?section=support"><span class="side-icon">12</span><span class="side-label">Pesan Bantuan</span></a>
+                <a class="side-link" href="restoran.html"><span class="side-icon">↗</span><span class="side-label">Tempat kuliner</span></a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="admin-user">
+                    <span class="user-avatar" id="admin-avatar">A</span>
+                    <div class="user-meta">
+                        <div class="user-name" id="admin-name">Administrator</div>
+                        <div class="user-role">Administrator</div>
+                    </div>
+                </div>
+                <button class="logout-button" id="admin-logout" type="button">
+                    <span class="logout-label">Keluar dari admin</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="workspace">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button
+                        class="mobile-nav-toggle"
+                        id="mobile-nav-toggle"
+                        type="button"
+                        aria-label="Buka navigasi"
+                    >
+                        ☰
+                    </button>
+                    <div class="breadcrumb">Javanese Bites <span aria-hidden="true">/</span> <strong>Admin</strong></div>
+                </div>
+                <a class="site-link" href="beranda.html">Lihat halaman utama <span aria-hidden="true">→</span></a>
+            </header>
+
+            <main class="page-content">
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow" id="section-eyebrow">Javanese Bites · Admin Workspace</span>
+                        <h1 id="section-title">Dashboard Overview</h1>
+                        <p id="section-description">Pantau dan kelola informasi kuliner Jawa melalui satu pusat kendali.</p>
+                    </div>
+                    <div class="header-action" id="section-action"></div>
+                </div>
+
+                <div class="notice notice-error" id="admin-alert" role="alert" hidden></div>
+                <section id="admin-content" aria-live="polite"></section>
+            </main>
+        </div>
+    </div>
+
+    <script src="Java-Script/api.js"></script>
+    <script src="Java-Script/admin-panel.js"></script>
+    <script src="Java-Script/admin-dashboard-charts.js"></script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102F43">
+    <meta name="description" content="Mengenal sejarah, tradisi, dan cerita di balik kuliner tradisional Jawa.">
+
+    <title>Cerita Kuliner — Javanese Bites</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="CSS/cerita.css">
+    <link rel="stylesheet" href="CSS/motion.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         NAVBAR 
+    ====================================== -->
+    <header class="topbar">
+        <nav class="container nav" aria-label="Navigasi utama">
+
+            <a class="brand" href="beranda.html" aria-label="Javanese Bites, beranda">
+
+                <img
+                    class="brand-mark"
+                    src="http://127.0.0.1:8000/Logo/logo%20javanese%20bites.jpg"
+                    alt="Logo Javanese Bites"
+                >
+
+                <span class="brand-name">
+                    Javanese <span>Bites</span>
+                </span>
+
+            </a>
+
+            <div class="nav-links" id="nav-links">
+                <a href="beranda.html">Beranda</a>
+                <a href="jelajahi.html">Jelajahi Daerah</a>
+                <a href="kuliner.html">Kuliner Populer</a>
+                <a href="restoran.html">Restoran &amp; UMKM</a>
+                <a href="chef.html">Chef</a>
+                <a href="tentang.html">Tentang Kami</a>
+            </div>
+
+            <div class="nav-tools">
+
+                <a
+                    class="nav-action nav-login"
+                    id="profile-trigger"
+                    href="login.html"
+                    aria-label="Masuk sebagai pengguna"
+                >
+                    <span id="profile-label">Masuk</span>
+                </a>
+
+                <button
+                    class="menu-toggle"
+                    type="button"
+                    aria-label="Buka menu lainnya"
+                    aria-controls="utility-menu"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+                <div class="utility-menu" id="utility-menu" hidden>
+                    <a href="favorit.html">Favorit Saya</a>
+                    <a href="bantuan.html">Kontak Bantuan</a>
+                </div>
+
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- =====================================
+         KONTEN UTAMA
+    ====================================== -->
+
+    <main class="story-main">
+
+        <!-- JUDUL HALAMAN -->
+
+        <section class="story-heading">
+
+            <span class="eyebrow">
+                JEJAK RASA NUSANTARA
+            </span>
+
+            <h1>
+                Cerita di Balik
+                <span>Setiap Hidangan</span>
+            </h1>
+
+            <p>
+                Mengenal lebih dekat kekayaan kuliner Jawa melalui
+                sejarah, tradisi, dan cerita yang diwariskan.
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             KONTEN CERITA KULINER
+        ====================================== -->
+
+        <article class="story-content" id="story-content" hidden>
+
+            <section class="story-stage" id="story-stage">
+
+                <!-- FOTO KULINER -->
+
+                <div
+                    class="story-photo-card"
+                    id="story-photo-toggle"
+                >
+
+                    <img
+                        id="story-image"
+                        src=""
+                        alt="Foto kuliner tradisional"
+                    >
+
+                    <div class="photo-overlay"></div>
+
+                    <div class="photo-caption">
+
+                        <span id="photo-category-label">
+                            Kuliner Tradisional
+                        </span>
+
+                        <span id="photo-location-label">
+                            Jawa
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CARD SEJARAH -->
+
+                <div class="history-card" id="history-card">
+
+                    <div class="history-card-inner">
+
+                        <!-- IDENTITAS KULINER -->
+
+                        <div class="history-header">
+
+                            <span
+                                class="food-category"
+                                id="story-category"
+                            >
+                                Kuliner Tradisional
+                            </span>
+
+                            <h2 id="story-title">
+                                Nama Kuliner
+                            </h2>
+
+                            <p
+                                class="food-location"
+                                id="story-location"
+                            ></p>
+
+                        </div>
+
+
+                        <!-- ORNAMEN PEMBATAS -->
+
+                        <div class="history-divider">
+                            <span></span>
+                            <i>✦</i>
+                            <span></span>
+                        </div>
+
+
+                        <!-- CERITA SEJARAH -->
+
+                        <div class="history-body">
+
+                            <span class="eyebrow">
+                                JEJAK WARISAN KULINER
+                            </span>
+
+                            <h3>
+                                Sejarah &amp; Cerita
+                            </h3>
+
+                            <div
+                                class="history-content"
+                                id="story-text"
+                            >
+                                <p>
+                                    Memuat cerita kuliner...
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- AJAKAN MENUJU RESEP -->
+
+                        <div class="history-recipe">
+
+                            <span class="recipe-eyebrow">
+                                INGIN MENCOBANYA?
+                            </span>
+
+                            <h3>
+                                Temukan Cara Membuatnya
+                            </h3>
+
+                            <p>
+                                Pelajari bahan dan langkah pembuatan
+                                hidangan tradisional ini.
+                            </p>
+
+                            <a
+                                href="#"
+                                id="next-recipe"
+                                class="recipe-button"
+                            >
+                                Lihat Resep
+                                <span>→</span>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 ULASAN KULINER
+            ====================================== -->
+
+            <section
+                class="reviews-section"
+                id="story-reviews"
+                hidden
+            >
+
+                <div class="section-heading">
+
+                    <span class="section-number">
+                        02
+                    </span>
+
+                    <div>
+
+                        <span class="eyebrow">
+                            PENDAPAT PENGUNJUNG
+                        </span>
+
+                        <h2>
+                            Ulasan Kuliner
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <p
+                    class="reviews-summary"
+                    id="reviews-summary"
+                ></p>
+
+                <div
+                    class="review-list"
+                    id="review-list"
+                ></div>
+
+            </section>
+
+
+            <!-- TOMBOL KEMBALI -->
+
+            <div class="story-back">
+
+                <a href="kuliner.html">
+                    ← Kembali ke Jelajah Kuliner
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- =====================================
+             CERITA TIDAK DITEMUKAN
+        ====================================== -->
+
+        <section
+            class="not-found"
+            id="not-found"
+            hidden
+        >
+
+            <span class="not-found-icon">
+                ✦
+            </span>
+
+            <h2>
+                Cerita Belum Ditemukan
+            </h2>
+
+            <p id="not-found-message">
+                Silakan pilih kuliner dari halaman Jelajah Kuliner.
+            </p>
+
+            <a
+                href="kuliner.html"
+                class="recipe-button"
+            >
+                Jelajahi Kuliner
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER - TIDAK DIUBAH
+    ====================================== -->
+
+    <footer>
+
+        <div class="container footer-inner">
+
+            <a class="footer-brand" href="beranda.html">
+                Javanese Bites
+            </a>
+
+            <a href="admin-login.html">
+                Masuk admin
+            </a>
+
+            <span>
+                © 2026 Javanese Bites
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="Java-Script/api.js"></script>
+    <script src="Java-Script/site-nav.js"></script>
+    <script src="Java-Script/cerita.js"></script>
+
+</body>
+</html>

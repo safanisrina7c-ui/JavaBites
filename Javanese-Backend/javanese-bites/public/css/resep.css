@@ -1,0 +1,44 @@
+    :root {
+        --ink: #29271f;
+        --muted: #777267;
+        --paper: #fbf8f2;
+        --white: #fffefa;
+        --brown: #806247;
+        --accent: #a8764f;
+        --line: #e9e3d8;
+        --serif: "Cormorant Garamond", Georgia, serif;
+        --sans: "Poppins", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(100% - 40px, 1000px); margin: 0 auto; }
+    header { padding: 18px 0; background: var(--white); border-bottom: 1px solid var(--line); }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font: 700 20px var(--serif); }
+    .brand-mark { width: 48px; height: 48px; display: block; object-fit: cover; border: 2px solid var(--line); border-radius: 50%; }
+    .brand-name span { color: var(--accent); }
+    .back-link { color: var(--brown); font-size: 13px; font-weight: 700; }
+    .detail-nav-links { display: flex; flex-wrap: wrap; gap: 14px; color: var(--brown); font-size: 10px; font-weight: 600; }
+    .detail-nav-links a:hover { color: var(--accent); }
+    main { padding: 48px 0 70px; }
+    .eyebrow { display: block; color: var(--brown); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-align: center; text-transform: uppercase; }
+    h1 { margin: 12px 0 8px; font: 700 clamp(38px, 7vw, 58px)/1.1 var(--serif); letter-spacing: -1px; text-align: center; }
+    .location { margin: 0; color: var(--muted); font-size: 13px; text-align: center; }
+    .recipe-image { display: block; width: min(100%, 720px); max-height: 420px; object-fit: cover; margin: 24px auto; border-radius: 14px; }
+    .recipe-summary { margin: 16px 0 24px; color: var(--brown); font-size: 13px; font-weight: 600; text-align: center; }
+    .recipe-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .recipe-panel { padding: 24px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; }
+    h2 { margin: 0 0 16px; font: 700 23px var(--serif); text-align: center; }
+    ul, ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .notice { margin-top: 18px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .not-found { display: none; padding: 35px 0; text-align: center; }
+    footer { padding: 22px 0; color: var(--muted); border-top: 1px solid var(--line); font-size: 11px; }
+    @media (max-width: 650px) {
+        .container { width: min(100% - 32px, 480px); }
+        main { padding-top: 36px; }
+        .recipe-columns { grid-template-columns: 1fr; gap: 12px; }
+        .brand-mark { width: 40px; height: 40px; }
+        .detail-nav-links { justify-content: end; gap: 8px; font-size: 9px; }
+        .recipe-panel { padding: 20px; }
+    }

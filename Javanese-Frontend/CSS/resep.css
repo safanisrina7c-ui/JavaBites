@@ -1,0 +1,566 @@
+:root {
+    --navy: #102F43;
+    --navy-light: #18425d;
+    --gold: #C89B54;
+    --gold-soft: rgba(200, 155, 84, 0.14);
+    --bg: #F7F8FA;
+    --surface: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --radius: 16px;
+    --shadow: 0 6px 24px rgba(16, 47, 67, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .brand-name, .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--navy);
+}
+
+.container {
+    width: min(1040px, 92%);
+    margin: 0 auto;
+}
+
+/* Sembunyikan bagian sejarah jika elemennya masih ada di HTML */
+.history-card,
+#history-card,
+#recipe-history,
+.photo-hint {
+    display: none !important;
+}
+
+/* ===== NAVBAR ===== */
+.topbar {
+    background-color: var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 14px 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--gold);
+}
+
+.brand-name {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: 0.02em;
+}
+
+.brand-name span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.nav-login {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 7px 16px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background 0.2s ease;
+}
+
+.nav-login:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.menu-toggle {
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.05rem;
+}
+
+.utility-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    min-width: 180px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.utility-menu[hidden] {
+    display: none;
+}
+
+.utility-menu a {
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.utility-menu a:hover {
+    background: var(--bg);
+}
+
+/* ===== HEADER & FOTO RESEP ===== */
+.page-main {
+    padding: 28px 0 72px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: var(--navy);
+}
+
+.recipe-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 28px;
+}
+
+.eyebrow {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+}
+
+.recipe-header h1 {
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 8px;
+}
+
+.location {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.recipe-summary {
+    margin-top: 14px;
+    display: inline-block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    color: var(--navy);
+}
+
+.recipe-showcase {
+    margin-bottom: 32px;
+}
+
+.recipe-photo-card {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    display: block;
+}
+
+.recipe-image {
+    width: 100%;
+    max-height: 440px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    background: #eaeff4;
+}
+
+/* ===== BAHAN & CARA MEMBUAT ===== */
+.recipe-columns {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 48px;
+}
+
+.recipe-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+}
+
+.panel-head {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-head h2 {
+    font-size: 1.7rem;
+}
+
+.ingredient-list {
+    list-style: none;
+}
+
+.ingredient-list li {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.93rem;
+}
+
+.ingredient-list li:last-child {
+    border-bottom: none;
+}
+
+.step-list {
+    list-style: none;
+    counter-reset: step-counter;
+}
+
+.step-list li {
+    counter-increment: step-counter;
+    position: relative;
+    padding-left: 40px;
+    margin-bottom: 16px;
+    font-size: 0.93rem;
+}
+
+.step-list li:last-child {
+    margin-bottom: 0;
+}
+
+.step-list li::before {
+    content: counter(step-counter);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--gold-soft);
+    color: var(--navy);
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+}
+
+/* ===== ULASAN & RATING ===== */
+.review-section {
+    padding-top: 36px;
+    border-top: 1px solid var(--border);
+}
+
+.review-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.review-heading h2 {
+    font-size: 2rem;
+}
+
+.review-heading p {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.review-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.review-summary,
+.review-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.review-average {
+    text-align: center;
+}
+
+.review-average strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    color: var(--navy);
+    line-height: 1;
+}
+
+.review-stars {
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin: 6px 0;
+}
+
+.review-average span {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.review-list > div,
+.review-list article {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+}
+
+.review-empty {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding: 16px;
+}
+
+.review-form h3 {
+    font-size: 1.65rem;
+    margin-bottom: 4px;
+}
+
+.form-sub {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-bottom: 18px;
+}
+
+.form-field {
+    margin-bottom: 16px;
+}
+
+.form-field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+}
+
+.form-field input,
+.form-field textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: #FFFFFF;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    outline: none;
+    border-color: var(--navy);
+}
+
+.rating-input {
+    display: flex;
+    gap: 8px;
+}
+
+.rating-input button {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--gold);
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.rating-input button:hover,
+.rating-input button.active {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+}
+
+.btn-primary {
+    background: var(--navy);
+    color: #FFFFFF;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: var(--navy-light);
+}
+
+#review-message {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: var(--navy);
+}
+
+.notice {
+    margin-top: 36px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+}
+
+/* ===== NOT FOUND ===== */
+.not-found {
+    text-align: center;
+    padding: 72px 20px;
+}
+
+/* ===== FOOTER (SEPERTI GAMBAR) ===== */
+footer,
+.site-footer {
+    background-color: #0e2a3c;
+    color: rgba(255, 255, 255, 0.88);
+    padding: 26px 0;
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    text-align: center;
+}
+
+.footer-brand {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+}
+
+.footer-brand:hover {
+    color: #C89B54;
+}
+
+.footer-inner a:not(.footer-brand),
+.admin-link {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+.footer-inner a:not(.footer-brand):hover,
+.admin-link:hover {
+    color: #C89B54;
+}
+
+.footer-inner span,
+.footer-meta {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.85rem;
+}

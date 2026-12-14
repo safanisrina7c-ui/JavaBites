@@ -1,0 +1,60 @@
+    :root {
+        --ink: #29271f;
+        --muted: #777267;
+        --paper: #fbf8f2;
+        --white: #fffefa;
+        --brown: #806247;
+        --brown-dark: #684f3a;
+        --accent: #a8764f;
+        --line: #e9e3d8;
+        --serif: "Cormorant Garamond", Georgia, serif;
+        --sans: "Poppins", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(100% - 40px, 820px); margin: 0 auto; }
+    header { padding: 18px 0; background: var(--white); border-bottom: 1px solid var(--line); }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font: 700 20px var(--serif); }
+    .brand-mark { width: 48px; height: 48px; display: block; object-fit: cover; border: 2px solid var(--line); border-radius: 50%; }
+    .brand-name span { color: var(--accent); }
+    .back-link { color: var(--brown); font-size: 13px; font-weight: 700; }
+    .detail-nav-links { display: flex; flex-wrap: wrap; gap: 14px; color: var(--brown); font-size: 10px; font-weight: 600; }
+    .detail-nav-links a:hover { color: var(--accent); }
+    main { padding: 64px 0 80px; }
+    .story { padding: clamp(24px, 6vw, 56px); background: var(--white); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 14px 36px rgba(48, 41, 28, .06); }
+    .eyebrow { display: block; color: var(--brown); font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-align: center; text-transform: uppercase; }
+    h1 { margin: 14px 0 8px; font: 700 clamp(38px, 7vw, 60px)/1.12 var(--serif); letter-spacing: -1px; text-align: center; }
+    .location { margin: 0; color: var(--muted); font-size: 13px; text-align: center; }
+    .story-category { margin: 16px 0 0; color: var(--brown); font-size: 10px; font-weight: 700; text-align: center; text-transform: uppercase; letter-spacing: 1px; }
+    .story-image { width: min(100%, 680px); max-height: 390px; display: block; margin: 24px auto 0; object-fit: cover; aspect-ratio: 16 / 9; border-radius: 14px; }
+    .story-copy { margin: 34px 0; color: var(--muted); font: 400 clamp(16px, 2vw, 19px)/1.9 var(--serif); }
+    .story-copy p { margin: 0 0 18px; }
+    .story-reviews { margin: 32px 0; padding-top: 26px; border-top: 1px solid var(--line); }
+    .reviews-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    .reviews-heading .eyebrow, .reviews-heading h2 { margin: 0; text-align: left; }
+    .reviews-heading h2 { margin-top: 6px; font: 700 28px var(--serif); }
+    .reviews-heading > p { margin: 0; color: var(--brown); font-size: 13px; font-weight: 700; }
+    .review-list { display: grid; gap: 12px; }
+    .review-card { padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+    .review-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .review-card-heading strong { font-size: 13px; }
+    .review-rating { color: var(--accent); letter-spacing: 2px; white-space: nowrap; }
+    .review-card p { margin: 9px 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .review-card time { color: var(--muted); font-size: 11px; }
+    .story-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .next-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 20px; color: white; background: var(--brown); border-radius: 999px; font-size: 13px; font-weight: 700; transition: background .2s, transform .2s; }
+    .next-link:hover { background: var(--brown-dark); transform: translateY(-2px); }
+    .not-found { display: none; padding: 38px 0; text-align: center; }
+    .not-found h1 { font-size: 40px; }
+    footer { padding: 22px 0; color: var(--muted); border-top: 1px solid var(--line); font-size: 11px; text-align: center; }
+    @media (max-width: 520px) {
+        .container { width: min(100% - 32px, 480px); }
+        main { padding: 38px 0 50px; }
+        .brand-mark { width: 40px; height: 40px; }
+        .detail-nav-links { justify-content: end; gap: 8px; font-size: 9px; }
+        .story-actions { flex-direction: column-reverse; align-items: stretch; }
+        .story-actions a { text-align: center; }
+        .reviews-heading { align-items: start; flex-direction: column; }
+    }

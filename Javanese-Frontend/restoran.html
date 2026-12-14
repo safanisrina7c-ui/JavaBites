@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#104E5A">
+    <meta name="description" content="Temukan restoran dan UMKM kuliner Jawa melalui peta interaktif Javanese Bites.">
+
+    <title>Restoran &amp; UMKM — Javanese Bites</title>
+da
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="CSS/index.css">
+    <link rel="stylesheet" href="CSS/pages.css">
+    <link rel="stylesheet" href="CSS/motion.css">
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <nav class="container nav" aria-label="Navigasi utama">
+
+            <a class="brand" href="beranda.html" aria-label="Javanese Bites, beranda">
+                <img
+                    class="brand-mark"
+                    src="http://localhost:8000/Logo/logo%20javanese%20bites.jpg"
+                    alt="Logo Javanese Bites"
+                >
+
+                <span class="brand-name">
+                    Javanese <span>Bites</span>
+                </span>
+            </a>
+
+            <div class="nav-links" id="nav-links">
+                <a href="beranda.html">Beranda</a>
+                <a href="jelajahi.html">Jelajahi Daerah</a>
+                <a href="kuliner.html">Kuliner Populer</a>
+                <a href="restoran.html" aria-current="page">Restoran &amp; UMKM</a>
+                <a href="chef.html">Chef</a>
+                <a href="tentang.html">Tentang Kami</a>
+            </div>
+
+            <div class="nav-tools">
+
+                <a
+                    class="nav-action"
+                    id="profile-trigger"
+                    href="login.html"
+                    aria-label="Masuk sebagai pengguna"
+                >
+                    <span id="profile-label">Masuk</span>
+                </a>
+
+                <button
+                    class="menu-toggle"
+                    type="button"
+                    aria-label="Buka menu lainnya"
+                    aria-controls="utility-menu"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+                <div class="utility-menu" id="utility-menu" hidden>
+                    <a href="favorit.html">Favorit Saya</a>
+                    <a href="bantuan.html">Kontak Bantuan</a>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- KONTEN UTAMA -->
+    <main class="page-main">
+
+        <!-- HERO -->
+        <section class="page-heading">
+            <div class="container">
+
+                <span class="eyebrow">Peta rasa Jawa</span>
+
+                <h1>Temukan Cita Rasa di Sekitarmu</h1>
+
+                <p>
+                    Jelajahi berbagai restoran dan UMKM kuliner khas Jawa.
+                    Temukan tempat makan pilihan dan dapatkan petunjuk arah
+                    menuju lokasi tujuanmu.
+                </p>
+
+            </div>
+        </section>
+
+
+        <section class="page-content">
+            <div class="container">
+
+                <!-- PENCARIAN LOKASI -->
+                <article class="discovery-card">
+
+                    <span class="eyebrow">Pencarian berdasarkan lokasi</span>
+
+                    <h3>Temukan tempat makan dekat rumah</h3>
+
+                    <p>
+                        Masukkan alamat asal perjalanan atau gunakan lokasi
+                        perangkat setelah memberikan izin kepada browser.
+                    </p>
+
+                    <div class="origin-input-group">
+
+                        <label for="origin-address">
+                            Alamat asal perjalanan
+                        </label>
+
+                        <input
+                            type="text"
+                            id="origin-address"
+                            placeholder="Contoh: Sampang, Jawa Timur"
+                            autocomplete="street-address"
+                        >
+
+                        <p class="input-description">
+                            Alamat ini digunakan untuk membuat petunjuk arah
+                            dan tidak disimpan ke database.
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="location-button"
+                        id="find-nearby"
+                        type="button"
+                    >
+                        <span aria-hidden="true">📍</span>
+                        Gunakan lokasi saya
+                    </button>
+
+                    <p
+                        class="location-status"
+                        id="location-status"
+                        aria-live="polite"
+                    ></p>
+
+                    <div class="nearby-links" id="nearby-links" hidden>
+
+                        <a
+                            class="map-link"
+                            id="nearby-restaurants"
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Lihat restoran terdekat ↗
+                        </a>
+
+                        <a
+                            class="map-link"
+                            id="nearby-umkm"
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Lihat UMKM kuliner ↗
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PETA -->
+                <section class="restaurant-map-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">Jelajahi lokasi</span>
+
+                            <h2>Peta Restoran dan UMKM</h2>
+
+                            <p>
+                                Peta akan menyesuaikan wilayah berdasarkan
+                                provinsi yang kamu pilih.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        id="restaurant-map"
+                        role="application"
+                        aria-label="Peta lokasi restoran dan UMKM"
+                    ></div>
+
+                    <p
+                        id="map-notice"
+                        class="map-notice"
+                        aria-live="polite"
+                    >
+                        Menyiapkan peta...
+                    </p>
+
+                </section>
+
+
+                <!-- DAFTAR RESTORAN DAN UMKM -->
+                <section class="restaurant-list-section">
+
+                    <div class="section-heading place-heading">
+                        <div>
+                            <span class="eyebrow">Rekomendasi pilihan</span>
+
+                            <h2>Singgah dan Nikmati Sajian Khas</h2>
+
+                            <p>
+                                Pilih provinsi untuk melihat restoran dan UMKM
+                                yang tersedia di wilayah tersebut.
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <!-- FILTER PROVINSI -->
+                    <div class="province-filter">
+
+                        <label for="province-filter">
+                            Pilih Provinsi
+                        </label>
+
+                        <select id="province-filter">
+                            <option value="">-- Pilih Provinsi --</option>
+                            <option value="1">Jawa Timur</option>
+                            <option value="2">Jawa Tengah</option>
+                            <option value="3">Jawa Barat</option>
+                        </select>
+
+                        <p id="province-hint" aria-live="polite">
+                            Pilih provinsi terlebih dahulu untuk melihat
+                            restoran dan UMKM.
+                        </p>
+
+                    </div>
+
+
+                    <!-- PENCARIAN DAN FILTER JENIS -->
+                    <div class="place-filter">
+
+                        <input
+                            type="search"
+                            id="place-search"
+                            placeholder="Cari nama restoran atau daerah..."
+                            aria-label="Cari restoran dan UMKM"
+                            disabled
+                        >
+
+                        <select
+                            id="place-type"
+                            aria-label="Filter jenis tempat"
+                            disabled
+                        >
+                            <option value="all">Semua tempat</option>
+                            <option value="restoran">Restoran</option>
+                            <option value="umkm">UMKM</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- KARTU -->
+                    <div class="static-place-grid" id="place-grid">
+
+                        <div class="place-empty-state">
+                            <span>📍</span>
+                            <h3>Pilih Provinsi Terlebih Dahulu</h3>
+                            <p>
+                                Silakan pilih Jawa Timur, Jawa Tengah,
+                                atau Jawa Barat untuk melihat daftar tempat.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <p class="place-disclaimer">
+                        Data restoran dan UMKM ditampilkan berdasarkan
+                        database Javanese Bites. Informasi rute dan
+                        perkiraan perjalanan dapat dilihat melalui Google Maps.
+                    </p>
+
+                </section>
+
+            </div>
+        </section>
+
+    </main>
+    <footer><div class="container footer-inner"><a class="footer-brand" href="beranda.html">Javanese Bites</a><a href="admin-login.html">Masuk admin</a><span>© 2026 Javanese Bites</span></div></footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="Java-Script/site-nav.js"></script>
+    <script src="Java-Script/api.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="Java-Script/restaurants.js"></script>
+    <script src="Java-Script/auth.js"></script>
+
+    <script src="Java-Script/title-reveal.js"></script>
+</body>
+</html>

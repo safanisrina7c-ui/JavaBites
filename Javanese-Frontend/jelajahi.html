@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#104E5A">
+    <meta name="description" content="Jelajahi kota, kabupaten, dan kuliner khas Pulau Jawa.">
+    <title>Jelajahi Daerah — Javanese Bites</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/index.css">
+    <link rel="stylesheet" href="CSS/pages.css">
+    <link rel="stylesheet" href="CSS/motion.css">
+</head>
+<body data-page="regions">
+    <header class="topbar">
+        <nav class="container nav" aria-label="Navigasi utama">
+            <a class="brand" href="beranda.html" aria-label="Javanese Bites, beranda"><img class="brand-mark" src="http://localhost:8000/Logo/logo%20javanese%20bites.jpg" alt=""><span class="brand-name">Javanese <span>Bites</span></span></a>
+            <div class="nav-links" id="nav-links">
+                <a href="beranda.html">Beranda</a>
+                <a href="jelajahi.html" aria-current="page">Jelajahi Daerah</a>
+                <a href="kuliner.html">Kuliner Populer</a>
+                <a href="restoran.html">Restoran &amp; UMKM</a>
+                <a href="chef.html" >Chef</a>
+                <a href="tentang.html">Tentang Kami</a>
+            </div>
+            <div class="nav-tools">
+                <a class="nav-action" id="profile-trigger" href="login.html" aria-label="Masuk sebagai pengguna">
+                    <span id="profile-label">Masuk</span>
+                </a>
+                <button class="menu-toggle" type="button" aria-label="Buka menu lainnya" aria-controls="utility-menu" aria-expanded="false">☰</button>
+                    <div class="utility-menu" id="utility-menu" hidden>
+                        <a href="favorit.html">Favorit Saya</a>
+                        <a href="bantuan.html">Kontak Bantuan</a>
+                    </div>
+            </div>
+        </nav>
+    </header>
+    <main class="page-main">
+        <section class="page-heading"><div class="container"><span class="eyebrow">Jawa Timur · Jawa Tengah · Jawa Barat</span><h1>Daftar Provinsi dan Daerah</h1><p>Pilih provinsi untuk melihat seluruh kota dan kabupatennya, termasuk daerah yang belum memiliki data kuliner.</p></div></section>
+        <section class="page-content"><div class="container">
+            <div class="browse-toolbar region-toolbar">
+                <input id="region-search" type="search" placeholder="Cari kota atau kabupaten..." aria-label="Cari kota atau kabupaten">
+                <select id="province-select" aria-label="Pilih provinsi"><option value="">Semua provinsi</option></select>
+                <select id="region-select" aria-label="Pilih kota atau kabupaten"><option value="">Semua kota/kabupaten</option></select>
+            </div>
+            <p class="browse-status" id="region-status" aria-live="polite">Memuat daftar daerah dari database...</p>
+            <div id="region-groups" aria-live="polite"></div>
+        </div></section>
+    </main>
+    <footer><div class="container footer-inner"><a class="footer-brand" href="beranda.html">Javanese Bites</a><a href="admin-login.html">Masuk admin</a><span>© 2026 Javanese Bites</span></div></footer>
+    <script src="Java-Script/api.js"></script>
+    <script src="Java-Script/site-nav.js"></script>
+    <script src="Java-Script/browse-pages.js"></script>
+    <script src="Java-Script/title-reveal.js"></script>
+</body>
+</html>

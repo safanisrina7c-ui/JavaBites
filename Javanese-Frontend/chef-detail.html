@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#104E5A">
+    <meta name="description" content="Informasi lengkap chef Javanese Bites, termasuk pengalaman, deskripsi, dan masakan unggulan.">
+    <title>Profil Chef - Javanese Bites</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/index.css">
+    <link rel="stylesheet" href="CSS/pages.css">
+    <link rel="stylesheet" href="CSS/chef.css">
+    <link rel="stylesheet" href="CSS/motion.css">
+</head>
+<body>
+    <header class="topbar">
+        <nav class="container nav" aria-label="Navigasi utama">
+            <a class="brand" href="beranda.html" aria-label="Javanese Bites, beranda">
+                <img class="brand-mark" src="http://localhost:8000/Logo/logo%20javanese%20bites.jpg" alt="Logo Javanese Bites">
+                <span class="brand-name">Javanese <span>Bites</span></span>
+            </a>
+
+            <div class="nav-links" id="nav-links">
+                <a href="beranda.html">Beranda</a>
+                <a href="jelajahi.html">Jelajahi Daerah</a>
+                <a href="kuliner.html">Kuliner Populer</a>
+                <a href="restoran.html">Restoran &amp; UMKM</a>
+                <a href="chef.html" aria-current="page">Chef</a>
+                <a href="tentang.html">Tentang Kami</a>
+            </div>
+
+            <div class="nav-tools">
+                <a class="nav-action" id="profile-trigger" href="login.html" aria-label="Masuk sebagai pengguna">
+                    <span id="profile-label">Masuk</span>
+                </a>
+                <button class="menu-toggle" type="button" aria-label="Buka menu lainnya" aria-controls="utility-menu" aria-expanded="false">☰</button>
+                <div class="utility-menu" id="utility-menu" hidden>
+                    <a href="favorit.html">Favorit Saya</a>
+                    <a href="bantuan.html">Kontak Bantuan</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="chef-page chef-detail-page">
+        <div class="chef-container">
+            <a class="chef-back-link" href="chef.html">&larr; Kembali ke daftar chef</a>
+
+            <section class="chef-detail-card" id="chef-detail" aria-live="polite">
+                <div class="chef-detail-loading">
+                    <h1>Memuat profil chef...</h1>
+                    <p>Mohon tunggu sebentar.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <a class="footer-brand" href="beranda.html">Javanese Bites</a>
+            <a href="admin-login.html">Masuk admin</a>
+            <span>© 2026 Javanese Bites</span>
+        </div>
+    </footer>
+
+    <script src="Java-Script/api.js"></script>
+    <script src="Java-Script/chef-detail.js"></script>
+    <script src="Java-Script/site-nav.js"></script>
+    <script src="Java-Script/title-reveal.js"></script>
+</body>
+</html>

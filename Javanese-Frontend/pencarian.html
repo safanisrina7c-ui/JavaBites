@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#104E5A">
+    <meta name="description" content="Cari rekomendasi makanan khas kota dan daerah di Jawa bersama Javanese Bites.">
+    <title>Rekomendasi Kuliner — Javanese Bites</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/pencarian.css">
+    <link rel="stylesheet" href="CSS/daerah-navy.css">
+    <link rel="stylesheet" href="CSS/motion.css">
+</head>
+<body class="theme-navy">
+    <header class="navy-header">
+        <nav class="container" aria-label="Navigasi">
+            <a class="brand" href="beranda.html" aria-label="Javanese Bites, beranda">
+                <img class="brand-mark" src="http://localhost:8000/Logo/logo%20javanese%20bites.jpg" alt="">
+                <span class="brand-name">Javanese <span>Bites</span></span>
+            </a>
+            <div class="detail-nav-links">
+                <a href="beranda.html">Beranda</a>
+                <a href="jelajahi.html">Jelajahi Daerah</a>
+                <a href="kuliner.html">Kuliner Populer</a>
+                <a href="restoran.html">Restoran &amp; UMKM</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="area-detail-banner" id="area-detail-banner" aria-hidden="true"></div>
+        <p class="region-kicker" id="region-kicker"></p>
+        <span class="eyebrow">Jelajahi rasa khas daerah</span>
+        <h1 id="city-title">Rekomendasi kuliner</h1>
+        <p class="intro" id="city-intro"></p>
+
+        <form class="search-box" id="search-form" role="search">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="food-search" type="search" placeholder="Cari nama makanan atau sejarahnya..." aria-label="Cari rekomendasi makanan">
+            <button type="submit">Cari</button>
+        </form>
+
+        <div class="results-heading">
+            <h2 id="results-title">Rekomendasi makanan</h2>
+            <p class="result-count" id="result-count" aria-live="polite"></p>
+        </div>
+
+        <div class="category-tabs" id="result-category-tabs" role="group" aria-label="Filter kategori kuliner">
+            <button class="category-tab active" type="button" data-result-category="Semua" aria-pressed="true">Semua</button>
+            <button class="category-tab" type="button" data-result-category="Makanan" aria-pressed="false">Makanan</button>
+            <button class="category-tab" type="button" data-result-category="Jajanan" aria-pressed="false">Jajanan</button>
+            <button class="category-tab" type="button" data-result-category="Minuman" aria-pressed="false">Minuman</button>
+        </div>
+
+        <div class="food-grid" id="food-grid"></div>
+
+        <nav class="pagination" id="food-pagination" aria-label="Halaman daftar kuliner" hidden>
+            <button class="page-button" id="previous-food-page" type="button">Sebelumnya</button>
+            <span class="page-status" id="food-page-status" aria-live="polite"></span>
+            <button class="page-button" id="next-food-page" type="button">Berikutnya</button>
+        </nav>
+
+        <p class="empty-state" id="empty-state" hidden>Belum ada makanan yang cocok. Coba kata kunci lain.</p>
+    </main>
+
+    <footer class="navy-footer">
+        <div class="container">© 2026 Javanese Bites — Merayakan rasa dan cerita dari tanah Jawa.</div>
+    </footer>
+
+    <script src="Java-Script/api.js"></script>
+    <script src="Java-Script/pencarian-results.js"></script>
+    <script src="Java-Script/title-reveal.js"></script>
+</body>
+</html>

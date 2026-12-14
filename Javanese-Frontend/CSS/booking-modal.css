@@ -1,0 +1,665 @@
+:root {
+    --booking-navy: #104E5A;
+    --booking-navy-dark: #0C3D47;
+    --booking-text: #24383D;
+    --booking-muted: #718085;
+    --booking-border: #D4DEDF;
+    --booking-paper: #F4F8F9;
+    --booking-white: #FFFFFF;
+}
+
+
+/* ==================================================
+   1. KULINER CARD
+================================================== */
+
+.culinary-card-image-wrapper {
+    position: relative;
+}
+
+.favorite-toggle-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+
+    font-size: 18px;
+    cursor: pointer;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+
+    transition: transform 0.2s ease, background 0.2s ease;
+    z-index: 2;
+}
+
+.favorite-toggle-btn:hover {
+    transform: scale(1.1);
+    background: #FFFFFF;
+}
+
+.chef-availability-meta {
+    margin: 4px 0 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--booking-navy);
+}
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.booking-action-btn {
+    padding: 0;
+    background: none;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.booking-status-msg {
+    width: 100%;
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: #B91C1C;
+    font-weight: 500;
+}
+
+.booking-status-msg a {
+    color: var(--booking-navy);
+    text-decoration: underline;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+
+/* ==================================================
+   2. MODAL BACKDROP
+================================================== */
+
+.booking-modal-backdrop[hidden] {
+    display: none;
+}
+
+.booking-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px 16px;
+
+    overflow-y: auto;
+
+    background: rgba(10, 28, 32, 0.55);
+}
+
+
+/* ==================================================
+   3. MODAL CONTAINER
+================================================== */
+
+.booking-modal {
+    position: relative;
+
+    width: 100%;
+    max-width: 760px;
+
+    max-height: calc(100vh - 48px);
+
+    overflow-y: auto;
+
+    margin: auto;
+    padding: 32px;
+
+    background: var(--booking-white);
+    color: var(--booking-text);
+
+    border-radius: 18px;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+
+    box-sizing: border-box;
+}
+
+/* Scrollbar */
+
+.booking-modal::-webkit-scrollbar {
+    width: 7px;
+}
+
+.booking-modal::-webkit-scrollbar-thumb {
+    background: #AAB9BC;
+    border-radius: 20px;
+}
+
+.booking-modal::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+/* ==================================================
+   4. HEADER DAN JUDUL BOOKING
+================================================== */
+
+.booking-modal-header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    padding: 8px 48px 24px;
+    margin-bottom: 30px;
+
+    border-bottom: 1px solid #E5ECEE;
+}
+
+.booking-modal-heading {
+    width: 100%;
+    text-align: center;
+}
+
+.booking-modal-eyebrow {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--booking-navy);
+
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+
+    text-align: center;
+}
+
+.booking-modal-title {
+    margin: 0;
+
+    color: var(--booking-navy);
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 38px;
+    font-weight: 600;
+
+    line-height: 1.15;
+    text-align: center;
+}
+
+/* Tombol close */
+
+.booking-close-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #F1F5F6;
+    color: var(--booking-text);
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 23px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.booking-close-btn:hover {
+    background: #E1EAEC;
+    transform: rotate(90deg);
+}
+
+
+/* ==================================================
+   5. FORM BOOKING
+   JARAK ANTAR KELOMPOK ISIAN
+================================================== */
+
+#booking-form {
+    display: flex;
+    flex-direction: column;
+
+    /* JARAK ANTARA SETIAP KELOMPOK */
+    gap: 28px;
+
+    width: 100%;
+}
+
+/* Kelompok dua kolom */
+
+.booking-form-row-2 {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    /* Jarak antara kolom kiri dan kanan */
+    column-gap: 20px;
+
+    /* Jarak jika kolom turun ke baris berikutnya */
+    row-gap: 22px;
+
+    width: 100%;
+}
+
+/* Masing-masing kelompok pengisian */
+
+.booking-form-group {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+}
+
+/* Label */
+
+.booking-form-group label {
+    display: block;
+
+    margin-bottom: 11px;
+
+    color: var(--booking-text);
+
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.5;
+}
+
+
+/* ==================================================
+   6. KOTAK INPUT, SELECT, DAN TEXTAREA
+================================================== */
+
+.booking-form-group input,
+.booking-form-group select,
+.booking-form-group textarea {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 14px 16px;
+
+    background: #FFFFFF;
+    color: var(--booking-text);
+
+    border: 1px solid var(--booking-border);
+    border-radius: 13px;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    box-sizing: border-box;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+}
+
+/* Tinggi input */
+
+.booking-form-group input,
+.booking-form-group select {
+    min-height: 54px;
+}
+
+/* Input readonly */
+
+.booking-form-group input[readonly] {
+    background: #F7F9FA;
+    color: var(--booking-text);
+    cursor: default;
+}
+
+/* Placeholder */
+
+.booking-form-group input::placeholder,
+.booking-form-group textarea::placeholder {
+    color: #8A9699;
+}
+
+/* Focus */
+
+.booking-form-group input:focus,
+.booking-form-group select:focus,
+.booking-form-group textarea:focus {
+    outline: none;
+
+    border-color: var(--booking-navy);
+
+    box-shadow: 0 0 0 3px rgba(16, 78, 90, 0.12);
+}
+
+/* Select */
+
+.booking-form-group select {
+    cursor: pointer;
+}
+
+/* Textarea */
+
+.booking-form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+
+/* ==================================================
+   7. RINGKASAN BIAYA
+================================================== */
+
+.booking-summary-box {
+    width: 100%;
+
+    padding: 18px 20px;
+
+    background: var(--booking-paper);
+
+    border: 1px solid #D9E6E9;
+    border-radius: 15px;
+
+    box-sizing: border-box;
+}
+
+.booking-summary-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 12px;
+
+    color: var(--booking-text);
+
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+.booking-summary-row span:last-child {
+    text-align: right;
+}
+
+.booking-summary-row:last-child {
+    margin-bottom: 0;
+
+    padding-top: 13px;
+
+    border-top: 1px dashed #C8D8DC;
+
+    color: var(--booking-navy);
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* ==================================================
+   8. TOMBOL BATAL DAN KONFIRMASI
+================================================== */
+
+.booking-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    width: 100%;
+}
+
+.booking-btn-secondary {
+    padding: 13px 23px;
+
+    background: #FFFFFF;
+    color: var(--booking-text);
+
+    border: 1px solid var(--booking-border);
+    border-radius: 13px;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.booking-btn-secondary:hover {
+    background: #F4F7F8;
+    border-color: #AABCC0;
+}
+
+.booking-btn-primary {
+    padding: 13px 24px;
+
+    background: var(--booking-navy);
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 13px;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.booking-btn-primary:hover {
+    background: var(--booking-navy-dark);
+    transform: translateY(-2px);
+}
+
+.booking-btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ==================================================
+   9. FEEDBACK BOOKING
+================================================== */
+
+.booking-feedback {
+    margin-top: 18px;
+    padding: 14px 16px;
+
+    background: #ECFDF5;
+
+    border: 1px solid #A7F3D0;
+    border-radius: 12px;
+
+    color: #065F46;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ==================================================
+   10. RESPONSIVE TABLET
+================================================== */
+
+@media (max-width: 768px) {
+
+    .booking-modal {
+        max-width: 650px;
+        padding: 26px;
+    }
+
+    #booking-form {
+        gap: 25px;
+    }
+
+    .booking-form-row-2 {
+        column-gap: 15px;
+    }
+
+    .booking-modal-title {
+        font-size: 35px;
+    }
+
+}
+
+
+/* ==================================================
+   11. RESPONSIVE MOBILE
+================================================== */
+
+@media (max-width: 520px) {
+
+    .booking-modal-backdrop {
+        align-items: flex-start;
+        padding: 15px 10px;
+    }
+
+    .booking-modal {
+        max-height: calc(100vh - 30px);
+
+        padding: 23px 18px;
+
+        border-radius: 15px;
+    }
+
+    .booking-modal-header {
+        padding: 8px 38px 20px;
+        margin-bottom: 25px;
+    }
+
+    .booking-modal-eyebrow {
+        font-size: 11px;
+    }
+
+    .booking-modal-title {
+        font-size: 32px;
+    }
+
+    .booking-close-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 20px;
+    }
+
+    /* Jarak antar kelompok di HP */
+    #booking-form {
+        gap: 25px;
+    }
+
+    /* Nama dan WhatsApp menjadi satu kolom */
+    .booking-form-row-2 {
+        grid-template-columns: 1fr;
+        row-gap: 22px;
+    }
+
+    .booking-form-group label {
+        font-size: 13px;
+        margin-bottom: 9px;
+    }
+
+    .booking-form-group input,
+    .booking-form-group select,
+    .booking-form-group textarea {
+        padding: 12px 14px;
+        font-size: 14px;
+        border-radius: 11px;
+    }
+
+    .booking-form-group input,
+    .booking-form-group select {
+        min-height: 50px;
+    }
+
+    .booking-summary-box {
+        padding: 15px;
+    }
+
+    .booking-summary-row {
+        font-size: 12px;
+        gap: 10px;
+    }
+
+    .booking-summary-row:last-child {
+        font-size: 14px;
+    }
+
+    .booking-modal-actions {
+        gap: 9px;
+    }
+
+    .booking-btn-secondary,
+    .booking-btn-primary {
+        padding: 11px 15px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* ==================================================
+   12. RESPONSIVE LAYAR KECIL
+================================================== */
+
+@media (max-width: 360px) {
+
+    .booking-modal {
+        padding: 19px 14px;
+    }
+
+    .booking-modal-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .booking-btn-secondary,
+    .booking-btn-primary {
+        width: 100%;
+    }
+
+}
